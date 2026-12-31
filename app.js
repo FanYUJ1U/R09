@@ -169,6 +169,7 @@ onresize=resize;resize();
 function tick(t){
  requestAnimationFrame(tick);
  let dt=Math.min(50,t-prevTime);prevTime=t;
+ if(page===5){drawStreet(dt);return}
  if(page>0&&page!==3)return;
  let ease=reduce?1:1-Math.exp(-dt/85),q=reduce?0:Math.sin(t*.002);
  hold=drag?.face&&!drag.moved?Math.min(1,Math.max(0,(t-drag.time-150)/450)):0;

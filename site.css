@@ -216,3 +216,51 @@ body[data-room=LAB] #room{scrollbar-width:none}
  .lab label{font-size:12px}
  #inner .lab h2{font-size:32px!important}
 }
+#ride{display:block;pointer-events:auto;position:relative;left:22%;margin-top:13px;color:var(--k);background:var(--p);border:2px solid var(--k);box-shadow:4px 4px var(--k);padding:7px 16px;transform:rotate(4deg);font:700 clamp(12px,1.1vw,20px) Arial}
+#ride:hover{background:var(--r);color:var(--p);transform:rotate(-2deg) translateX(6px)}
+body[data-room=CITY] .sun{left:68%;top:44%;width:min(58vw,88vh)}
+body[data-room=CITY] #inner{padding:0}
+#sign{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#sign:active{cursor:grabbing}
+.station{position:absolute;left:7%;top:47%;transform:translateY(-50%) rotate(-5deg);pointer-events:none}
+#stopInfo b,.station small{display:table;background:var(--k);color:var(--p);font:700 clamp(12px,1.05vw,21px) monospace;padding:7px 11px;letter-spacing:.07em;margin:0}
+#inner .station h2{font-size:min(12vw,18vh);color:var(--p);text-shadow:.04em .055em var(--k);-webkit-text-stroke:.04em var(--k);paint-order:stroke fill;transform:skew(-6deg);margin:12px 0}
+#inner .station h3{display:table;background:var(--p);padding:4px 14px;box-shadow:4px 4px var(--k);font-weight:900}
+#visit{margin:26px 0;color:var(--p);box-shadow:4px 4px var(--r);border:2px solid var(--p)}
+#visit:hover{color:var(--k)}
+#rail{display:flex;align-items:center;gap:18px;position:relative;width:fit-content}
+#rail:before{content:'';height:4px;background:var(--p);position:absolute;width:100%}
+#rail button{position:relative;font:18px Anton;padding:7px 14px;background:var(--k);color:var(--p);border:2px solid var(--p)}
+#rail [aria-pressed=true]{background:var(--r);transform:translateY(-5px);box-shadow:4px 4px var(--p)}
+.station small{margin-top:12px;font-size:12px}
+.arrows .toCity{font:700 14px Arial;padding:12px;white-space:nowrap}
+@media(max-aspect-ratio:1/1){
+ body[data-room=CITY] .sun{top:32%;left:50%;width:min(95vw,54vh)}
+ .station{top:56%;left:9%;transform:rotate(-4deg)}
+ #inner .station h2{font-size:min(17vw,9.5svh);margin:7px 0}
+ #inner .station h3{display:none}
+ #rail{gap:11px}
+ #rail button{font-size:16px}
+ #visit{position:absolute;left:calc(100% + 8px);bottom:0;white-space:nowrap}
+ .station small{position:absolute;right:0;bottom:-38px;font-size:10px}
+ #stopInfo b{font-size:11px}
+ #visit{position:static;margin:6px 0 12px;font-size:14px;padding:6px 15px}
+ #ride{position:absolute;left:calc(100% + 12px);bottom:0;white-space:nowrap;font-size:11px;padding:8px;transform:rotate(6deg)}
+ .arrows .toCity{display:none}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #ride{left:175px;width:96px;white-space:normal;line-height:1.2;padding:4px}
+}
+@media(max-width:365px){#ride{left:160px;width:88px}.station small{display:none}}
+@media(max-height:530px) and (orientation:landscape){
+ #ride{position:absolute;left:167px;bottom:0;font-size:11px;width:96px;padding:2px}
+ #visit{margin:10px 0;padding:4px 10px}
+ .station small{display:none}
+ #inner .station h3{display:none}
+ #rail button{font-size:14px;padding:4px 10px}
+}
+#sign.flat{background-size:min(40vw,53vh) auto;background-position:75% 40%;background-repeat:no-repeat}
+@media(max-aspect-ratio:1/1){
+ #sign.flat{background-size:min(80vw,37svh) auto;background-position:50% 23%}
+}
+#sign{transform:none;scale:1;transition:none}

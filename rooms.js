@@ -1,5 +1,5 @@
 // Three billboard designs printed locally. No external image requests.
-const titles=['WORKS','PROFILE','SKILLS','LAB','CONTACT'];
+const titles=['WORKS','PROFILE','SKILLS','LAB','CONTACT','CITY'];
 const cases=[
  ['VIATOR','浮世行记','把一本设计札记摊进浏览器。拖动显影标尺，看线稿如何长成插画。','#153ab6','#fffdf4','viator','EDITORIAL / 互动图册'],
  ['P6R','形随动生','用塔罗牌翻看设计技能，在唱片与动态字体之间切换观看视角。','#08162d','#b9edff','P6R','MOTION / 动态档案'],
@@ -79,7 +79,7 @@ function turn(d){
  goal=Math.round(goal)+d;project=(goal%3+3)%3;hit(430);info()
 }
 function works(){
- mount.innerHTML='<div class="work-copy"><div id="info" aria-live="polite"></div><div class="arrows"><button id="back" aria-label="上个作品">←</button><button id="forward" aria-label="下个作品">→</button><small>拖动海报换页</small></div></div><button id="poster"></button>';
+ mount.innerHTML='<div class="work-copy"><div id="info" aria-live="polite"></div><div class="arrows"><button id="back" aria-label="上个作品">←</button><button id="forward" aria-label="下个作品">→</button><button class="toCity" data-go="5">夜行线 ↗</button></div></div><button id="poster"></button>';
  info();$('#back').onclick=()=>turn(-1);$('#forward').onclick=()=>turn(1);
  const posterBtn=$('#poster');
  posterBtn.onpointerdown=e=>{
@@ -140,7 +140,9 @@ function contact(){
 function route(){
  const i=titles.indexOf(location.hash.slice(1).toUpperCase());
  if(page===i)return;
- const previous=page;release();velocity=0;orbit=0;swipe=null;goal=project;position=project;
+ const previous=page;line.pan=null;line.hover=0;
+ closeBtn.textContent=i===0&&previous===5?'←　返回夜行线':'←　返回首页';
+ closeBtn.dataset.dest=i===0&&previous===5?'5':'-1';release();velocity=0;orbit=0;swipe=null;goal=project;position=project;
  if(zoom)inspect();
  x=y=0;page=i;
  document.body.dataset.room=titles[i]||'HOME';
@@ -150,13 +152,14 @@ function route(){
  });
  dlg.hidden=closeBtn.hidden=i<0;
  mount.replaceChildren();dlg.scrollTop=0;
- if(i>=0)[works,profile,skillset,lab,contact][i]();
+ if(i>=0)[works,profile,skillset,lab,contact,nightLine][i]();
+ if(!renderer&&i===5)canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
  if(i===0&&renderer){lens.updateProjectionMatrix();gallery.updateMatrixWorld()}
  readSpeed();hit(i<0?180:530);
  if(!reduce){
   const flash=$('#flash');flash.getAnimations().forEach(a=>a.cancel());
-  const wipes=['translateX(150%) skew(-24deg)','rotate(-28deg) translateY(-180%)','translateY(130%)','scaleY(0)','translate(-150%,40%) rotate(-15deg)'];
-  flash.animate([{transform:'none'}, {transform:i===-1?'translateX(-150%) skew(19deg)':wipes[i]}],{duration:480,easing:'cubic-bezier(.68,.01,.12,1)'});
+  const wipes=['translateX(150%) skew(-24deg)','rotate(-28deg) translateY(-180%)','translateY(130%)','scaleY(0)','translate(-150%,40%) rotate(-15deg)','translate(150%,20%) skew(-24deg)'];
+  flash.animate([{transform:'none',opacity:.88}, {opacity:0,transform:i===-1?'translateX(-150%) skew(19deg)':wipes[i]}],{duration:480,easing:'cubic-bezier(.68,.01,.12,1)'});
   if(i<0)$('main').animate([{opacity:0,translate:'-20% 8%'},{}],{duration:610,easing:'ease-out'})
  }
  if(previous!==-1||i!==-1)(i<0?$('#logo'):closeBtn).focus({preventScroll:true})
@@ -164,18 +167,20 @@ function route(){
 $('#logo').onclick=()=>{if(page>=0)go(-1);else{if(zoom)inspect();orbit=velocity=0;yaw=-.29;if(alt)side();change(-model)}};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(+b.dataset.page));
 mount.onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
-closeBtn.onclick=()=>go(-1);
+closeBtn.onclick=()=>go(+closeBtn.dataset.dest);
 onhashchange=route;
 onkeydown=e=>{
  if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
- if(e.key==='Escape'){if(page>=0)go(-1);else if(zoom)inspect();return}
+ if(e.key==='Escape'){if(page>=0)closeBtn.click();else if(zoom)inspect();return}
  if(e.target.matches('input'))return;
  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
- if(d){if(page===0)turn(d);else if(page===2)document.querySelectorAll('[data-s]')[(skill+d+4)%4].click();else if(page<0||page===3)change(d)}
+ if(d){if(page===5)ride(d);else if(page===0)turn(d);else if(page===2)document.querySelectorAll('[data-s]')[(skill+d+4)%4].click();else if(page<0||page===3)change(d)}
 };
 window.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.metaKey||!e.deltaY)return;
- if(page===0&&e.target.closest('#poster')&&!swipe){
+ if(page===5&&!line.pan){
+  e.preventDefault();if(performance.now()-line.last>530){ride(Math.sign(e.deltaY));line.last=performance.now()}
+ }else if(page===0&&e.target.closest('#poster')&&!swipe){
   e.preventDefault();if(performance.now()-lastWheel>480){turn(Math.sign(e.deltaY));lastWheel=performance.now()}
  }else if(e.target===canvas&&overDisc(e)){
   e.preventDefault();setRPM(rpm-Math.sign(e.deltaY)*2);
