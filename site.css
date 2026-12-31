@@ -49,3 +49,45 @@ footer{gap:6px;bottom:1.3vh;font-size:13px}footer button{font-size:21px}.line{wi
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #flash{visibility:hidden}
 @media(max-width:360px){#hint{font-size:8px;left:74%}.role{letter-spacing:0}}
+footer{isolation:isolate}
+footer:before{content:"";position:absolute;inset:-10px -5vw -5vh;background:var(--k);z-index:-1;clip-path:polygon(0 0,40% 10%,100% 0,100% 100%,0 100%)}
+#hint{pointer-events:auto;cursor:zoom-in;background:linear-gradient(90deg,#ffbf43 var(--hold,0%),var(--p) 0);color:var(--k);top:81%;transition:scale .25s}
+#hint:hover{scale:1.05}
+main,.sun,header{transition:opacity .28s, left .32s,top .32s}
+.zoom main,.zoom header{visibility:hidden;opacity:0}
+.zoom .sun{left:50%;top:48%}
+.zoom #hint{top:82%;left:50%;cursor:zoom-out}
+canvas{touch-action:pinch-zoom!important;-webkit-touch-callout:none}
+body.alt #sky{filter:hue-rotate(-85deg)}
+@media(max-aspect-ratio:1/1){#hint{top:51%;left:74%}main{top:69%}footer:before{inset:-4px -5vw -5vh}}
+header,footer{pointer-events:none}
+header button,footer button,nav{pointer-events:auto}
+nav{pointer-events:auto}
+#hint:before{content:"";position:absolute;inset:-10px 0}
+footer button{min-width:40px;min-height:40px}
+@media(max-aspect-ratio:1/1){
+ main{top:70%}
+ .tag{transform:rotate(2deg) translateX(-3%)}
+ #hint{left:auto;right:3%;top:50%;transform:rotate(-6deg)}
+ .zoom #hint{left:50%;right:auto;transform:translateX(-50%) rotate(-5deg)}
+ #sound{padding:0}
+}
+@media(max-width:360px){footer{gap:3px}#model{font-size:11px}#hint{right:2%}}
+@media(max-height:740px) and (max-aspect-ratio:1/1){main{top:68%}h1{font-size:12vh}.enter{margin-top:1.6vh}#hint{top:48%}}
+@media(max-aspect-ratio:1/1){
+ #hint{padding:8px 10px;font-size:11px;top:49%;right:4%}
+ .tag{letter-spacing:0;padding-inline:4px}
+}
+@media(max-width:360px){#hint{font-size:10px;right:3%}.tag{font-size:8px}}
+@media(hover:none){button:hover,a:hover{color:inherit;transform:none}nav button:hover,.enter:hover{color:var(--p)}.enter:hover{background:var(--k)}}
+#inner :is(#back,#forward){width:46px;height:46px;padding:0;font:700 22px Arial;vertical-align:middle}
+#inner a,#home{vertical-align:middle}
+#inner:has(#card) p{min-height:3.6em}
+#close{min-height:44px}
+@media(max-width:530px){
+ #inner:has(#card) p{min-height:5.4em}
+ #inner :is(#back,#forward){margin-right:6px}
+ #inner :is(#home,a){font-size:16px;padding:10px;margin-right:0}
+ dialog[open]{animation:ink-in .18s both}
+}
+@keyframes ink-in{from{opacity:0}to{opacity:1}}
