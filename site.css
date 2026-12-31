@@ -91,3 +91,17 @@ footer button{min-width:40px;min-height:40px}
  dialog[open]{animation:ink-in .18s both}
 }
 @keyframes ink-in{from{opacity:0}to{opacity:1}}
+#deck{display:flex;position:absolute;top:78%;left:69%;transform:translateX(-50%) rotate(-5deg);box-shadow:5px 5px var(--k);background:var(--p);border:2px solid var(--k);align-items:stretch}
+#deck button{min-width:42px;min-height:40px;padding:4px 13px;position:static;transform:none;box-shadow:none;white-space:nowrap;color:var(--k);font:bold 14px Arial;letter-spacing:.04em}
+#deck #flipSide{color:var(--p);background:var(--k);font:18px Anton}
+#deck button:hover,#deck #flipSide:hover{background:var(--r);color:var(--p);scale:1}
+#deck #hint:before{display:none}
+.zoom #deck{left:50%;top:82%}
+@media(max-aspect-ratio:1/1){
+ #deck{top:48%;left:72%;transform:translateX(-50%) rotate(-5deg)}
+ #deck button{min-width:34px;min-height:33px;padding:4px 7px;font-size:11px}
+ #deck #flipSide{font-size:14px}
+ .tag{font-size:10px;position:relative;top:7px}
+}
+@media(max-width:365px){#deck{top:45%}.tag{font-size:8px}}
+@media(max-height:530px) and (orientation:landscape){#deck{top:74%}#deck button{min-height:28px;padding:2px 8px}}
