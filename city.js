@@ -10,18 +10,24 @@ function buildStreet(){
  // Rooflines at three distinct depths, mechanical equipment and lit windows.
  for(let row=0;row<3;row++){
   const z=-25+row*9;
-  for(let a=-72;a<72;){
-   const width=1+rnd()*2.6,h=(rnd()*6-1)-row*1.94;
+  for(let a=-18;a<17.85;){
+   const width=Math.min(18-a,1+rnd()*2.6),h=(rnd()*6-1)-row*1.94;
    const wall=['#8b2442','#531530',ink][row];
-   box(a,h-10,z,width,20,2,wall);box(a,h+.18,z,width*.58,.36,1,wall);
+   a+=width/2;box(a,h-10,z,width,20,2,wall);box(a,h+.18,z,width*.58,.36,1,wall);
    if(rnd()>.52){
     box(a,h+.8,z,.05,1.5,.05,wall);box(a,h+1.58,z,.09,.09,.09,white)
    }
    for(let j=-width/2+.21;j<width/2-.06;j+=.36){
     for(let i=0;i<11;i++)if(rnd()>.62)box(a+j,h-.4-i*.48,z+1.01,.17,.26,.018,rnd()>.82?white:ruby)
    }
-   a+=width+.13
+   a+=width/2+.13
   }
+ }
+ // Repeat one three-stop skyline. The camera wraps by the same distance.
+ const skyline=new T.Group();
+ batch(blocks,skyline);blocks.length=0;
+ for(let n=-3;n<=3;n++){
+  const tile=skyline.clone();tile.position.x=n*36;lineScene.add(tile)
  }
  for(let a=-60;a<61;a+=3){
   box(a,-5,1,.26,5,.26,ink);
@@ -50,6 +56,12 @@ function buildStreet(){
   box(a,0,0,3.16,.68,.53,ink);box(a,.03,.28,3.05,.49,.02,white);
   box(a,-.124,.32,3.05,.065,.02,ruby);
   for(let j=0;j<8;j++)box(a-1.31+.37*j,.093,.32,.29,.21,.02,j%3?ink:'#895236');
+  box(a,.357,0,1.65,.08,.36,ink);
+  for(let j of [-1,1]){
+   box(a+j*.93,.02,.334,.32,.5,.02,ink);
+   box(a+j*.93,.08,.35,.22,.22,.012,white);
+  }
+  if(n===3)box(a+1.52,-.08,.34,.12,.09,.02,white);
   for(let j of [-1,1])box(a+j,-.36,0,.42,.155,.39,ink);
  }
  batch(blocks,train);
@@ -72,7 +84,7 @@ function drawStreet(dt){
  if(!renderer)return;
  const aspect=innerWidth/innerHeight;
  const zoomOut=(mobile?Math.max(1.38,.64/aspect):1)+speed*.35;
- const center=line.at*12;
+ const center=(line.at-3*Math.round(line.at/3))*12;
  line.clock+=reduce?0:dt;
  rideCam.aspect=aspect;
  rideCam.position.set(center+1.35+x*.85, .5+y*.65+speed*1.2,9.6*zoomOut);
@@ -80,10 +92,15 @@ function drawStreet(dt){
  rideCam.setViewOffset(innerWidth,innerHeight,innerWidth*(mobile?0:-.176),innerHeight*(mobile?.157:.04),innerWidth,innerHeight);
  line.stations.forEach((b,i)=>{
   const idx=i+3*Math.round((line.at-i)/3);
-  b.position.set(idx*12,0,0);b.rotation.y=-.16+x*.08;
-  b.scale.setScalar(1+(i===stationIndex(line.at)?line.hover*.036:0))
+  const gap=idx-line.at;
+  const focus=T.MathUtils.smoothstep(1-Math.abs(gap),.29,.77);
+  b.visible=focus>0;
+  b.position.set(center+gap*12,-(1-focus)*4,0);
+  b.rotation.y=-.16+x*.08+gap*.9;
+  b.rotation.z=gap*.14;
+  b.scale.setScalar(focus*(1+(i===stationIndex(line.at)?line.hover*.05:0)))
  });
- line.train.position.set(center+((line.clock*.0036+5)%44)-26,-2.6,1.34);
+ line.train.position.set(center+((line.clock*.0045+12)%44)-26,-2.58,1.5);
  renderer.clear();renderer.render(lineScene,rideCam)
 }
 function stationInfo(){
@@ -93,10 +110,14 @@ function stationInfo(){
  $('#sign').setAttribute('aria-label','查看 '+name+' 项目');
  if(!renderer)$('#sign').classList.add('flat');
  if(!renderer)$('#sign').style.backgroundImage='url('+boards[idx].material[4].map.image.toDataURL()+')';
- if(!reduce)$('#stopInfo').animate([{opacity:0,transform:'translateY(20px)'},{}],{duration:330,easing:'ease-out'})
+ if(!reduce)Array.from($('#stopInfo').children).forEach((el,i)=>el.animate([
+  {opacity:0,translate:'-32px 6px',rotate:'-5deg'},
+  {opacity:1,translate:'5px 0',rotate:'1deg',offset:.74},
+  {opacity:1,translate:'0 0',rotate:'0deg'}
+ ],{duration:410,delay:i*55,easing:'ease-out',fill:'backwards'}))
 }
 function ride(d){
- line.pan=null;line.to=Math.round(line.to)+d;
+ line.pan=null;line.hover=0;line.to=Math.round(line.to)+d;
  if(Math.abs(line.to-line.at)>1.95)line.at=line.to-Math.sign(d);
  hit(290+stationIndex(line.to)*130);stationInfo()
 }
@@ -113,12 +134,12 @@ function nightLine(){
  sign.onclick=e=>{if(!e.detail)enterStation()};
  sign.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
-  sign.setPointerCapture(e.pointerId);line.pan={x:e.clientX,y:e.clientY,start:line.to,id:e.pointerId}
+  sign.setPointerCapture(e.pointerId);line.pan={x:e.clientX,y:e.clientY,start:line.at,id:e.pointerId}
  };
  sign.onpointermove=e=>{
   const p=line.pan;
   if(!p){if(!reduce){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5}return}
-  if(p.id===e.pointerId)line.at=p.start+Math.max(-1,Math.min(1,(p.x-e.clientX)/Math.min(innerWidth*.74,560)))
+  if(p.id===e.pointerId&&Math.abs(e.clientX-p.x)>3)line.at=p.start+Math.max(-1,Math.min(1,(p.x-e.clientX)/Math.min(innerWidth*.74,560)))
  };
  sign.onpointerup=e=>{
   const p=line.pan;if(!p||p.id!==e.pointerId)return;
@@ -128,7 +149,7 @@ function nightLine(){
   else if(Math.hypot(dx,p.y-e.clientY)<8){
    if(!renderer){enterStation();return}
    ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),rideCam);
-   if(ray.intersectObject(line.stations[stationIndex(line.to)].userData.sheet,false).length)enterStation()
+   if(Math.abs(line.to-line.at)<.35&&ray.intersectObject(line.stations[stationIndex(line.to)].userData.sheet,false).length)enterStation()
   }
  };
  sign.onpointercancel=sign.onlostpointercapture=()=>line.pan=null;
@@ -136,7 +157,7 @@ function nightLine(){
  sign.addEventListener('pointermove',e=>{
   if(!renderer||line.pan||reduce)return;
   ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),rideCam);
-  line.hover=ray.intersectObject(line.stations[stationIndex(line.to)].userData.sheet,false).length;
+  line.hover=Math.abs(line.to-line.at)<.35&&ray.intersectObject(line.stations[stationIndex(line.to)].userData.sheet,false).length;
   sign.style.cursor=line.hover?'pointer':'grab'
  })
 }

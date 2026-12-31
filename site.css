@@ -264,3 +264,23 @@ body[data-room=CITY] #inner{padding:0}
  #sign.flat{background-size:min(80vw,37svh) auto;background-position:50% 23%}
 }
 #sign{transform:none;scale:1;transition:none}
+/* Keep the lettering legible against windows and overhead wires. */
+body[data-room=CITY] .contact{background:var(--p);padding:4px 12px;box-shadow:4px 4px var(--k);border:none}
+body[data-room=CITY] .contact:hover{background:var(--k);color:var(--p)}
+#inner .station h2{position:relative;width:max-content;isolation:isolate;padding-right:.15em}
+#inner .station h2:before{position:absolute;content:"";inset:0 -.21em -.12em -.15em;background:var(--k);z-index:-1;clip-path:polygon(4% 8%,100% 0,89% 40%,97% 35%,77% 86%,0 100%,5% 74%,0 78%)}
+#inner .station h2:after{content:"★";position:absolute;font:900 .41em/1 Arial;color:var(--r);right:-.4em;top:-.18em;transform:rotate(19deg);-webkit-text-stroke:.1em var(--k);text-shadow:.07em .07em var(--p);paint-order:stroke fill}
+#visit{background:var(--p);color:var(--k);border-color:var(--k);font-weight:900}
+#visit:hover{background:var(--r);color:var(--p);box-shadow:5px 5px var(--k)}
+#rail button{transition:transform .22s,box-shadow .22s,background .22s}
+#rail [aria-pressed=false]:hover{background:var(--p);color:var(--k)}
+@media(min-aspect-ratio:1/1) and (max-height:670px){
+ .station{top:49%}
+ #visit{margin:15px 0;padding:7px 15px}
+ #inner .station h3{font-size:20px}
+ .station small{display:none}
+}
+@media(max-width:480px){
+ body[data-room=CITY] .contact{padding:3px 5px}
+ .station small{right:auto;left:0}
+}
