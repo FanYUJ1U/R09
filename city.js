@@ -1,6 +1,6 @@
 // R09 night line. One looping rail, three stations, full-size 3D scenery.
 const lineScene=new T.Scene(),rideCam=new T.PerspectiveCamera(45,1,.1,110);
-const line={at:0,to:0,pan:null,clock:0,hover:0,last:-500,stations:[],ready:false};
+const line={at:0,to:0,pan:null,clock:0,v:0,hover:0,lean:0,lookX:0,lookY:0,last:-500,stations:[],ready:false};
 const stationIndex=n=>((Math.round(n)%3)+3)%3;
 function buildStreet(){
  if(line.ready||!renderer)return;
@@ -27,7 +27,8 @@ function buildStreet(){
  const skyline=new T.Group();
  for(const [index,color] of [ruby,'#8b2442','#531530',ink,white].entries()){
   const set=blocks.filter(b=>b.color===color);
-  batch(set.map(b=>({...b,color:'#ffffff'})),skyline);
+  // Windows face the rail throughout the ride. Draw just their visible face.
+  batch(set,skyline,index===0||index===4);
   skyline.children[index].material.color=mixed[index===4?1:index+2]
  }
  buildFlourishes();blocks.length=0;
@@ -48,10 +49,10 @@ function buildStreet(){
    lineScene.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:ink})))
   }
  }
- function batch(items,parent){
-  const group=new T.InstancedMesh(new T.BoxGeometry(),basic('#ffffff'),items.length);
+ function batch(items,parent,flat=false){
+  const group=new T.InstancedMesh(flat?new T.PlaneGeometry():new T.BoxGeometry(),basic('#ffffff'),items.length);
   items.forEach(({x,y,z,a,b,c,color},i)=>{
-   group.setMatrixAt(i,new T.Matrix4().makeScale(a,b,c).setPosition(x,y,z));group.setColorAt(i,rgb(color))
+   group.setMatrixAt(i,new T.Matrix4().makeScale(a,b,c).setPosition(x,y,z));if(parent!==skyline)group.setColorAt(i,rgb(color))
   });parent.add(group)
  }
  batch(blocks,lineScene);blocks.length=0;
@@ -84,21 +85,32 @@ function buildStreet(){
 }
 function drawStreet(dt){
  const {pan}=line;
- if(!pan){
-  line.elapsed+=dt;
-  const f=Math.min(1,line.elapsed/line.duration);
-  line.at=reduce?line.to:line.from+(line.to-line.from)*f*f*(3-2*f)
+ const seconds=dt*.001;
+ if(reduce){line.at=line.to;line.v=0}
+ else if(pan){
+  // Sample one drag target per rendered frame, even on high-polling mice.
+  line.at+=(pan.target-line.at)*(-Math.expm1(-seconds*65))
+ }else{
+  // Analytic critically damped spring. Velocity survives release and interruption.
+  const delta=line.at-line.to,omega=line.omega;
+  const j=line.v+omega*delta,decay=Math.exp(-omega*seconds);
+  line.at=line.to+(delta+j*seconds)*decay;
+  line.v=(line.v-omega*j*seconds)*decay;
+  if(Math.abs(line.at-line.to)<.00035&&Math.abs(line.v)<.005){line.at=line.to;line.v=0}
  }
+ const follow=-Math.expm1(-seconds*14);
+ line.lean+=((pan?0:Number(line.hover))-line.lean)*follow;
+ line.lookX+=(x-line.lookX)*follow;line.lookY+=(y-line.lookY)*follow;
  if(line.tint!==line.at){tintCity();line.tint=line.at}
- const speed=reduce?0:Math.abs(Math.sin(Math.PI*line.at));
+ const speed=reduce?0:Math.sin(Math.PI*line.at)**2;
  if(!renderer)return;
  const aspect=innerWidth/innerHeight;
- const zoomOut=(mobile?Math.max(1.38,.64/aspect):1)+speed*.23;
+ const zoomOut=(mobile?Math.max(1.38,.64/aspect):1)+speed*.15;
  const center=(line.at-3*Math.round(line.at/3))*12;
  line.clock+=reduce?0:dt;
  rideCam.aspect=aspect;
- rideCam.position.set(center+1.35+x*.85, .5+y*.65+speed*1.2,9.6*zoomOut);
- rideCam.lookAt(center,0,0);rideCam.rotateZ(reduce?0:.038+.068*Math.sin(line.at*2*Math.PI));
+ rideCam.position.set(center+1.35+line.lookX*.62, .5+line.lookY*.5+speed*.78,9.6*zoomOut);
+ rideCam.lookAt(center,0,0);rideCam.rotateZ(reduce?0:.038+.038*Math.sin(line.at*2*Math.PI));
  rideCam.setViewOffset(innerWidth,innerHeight,innerWidth*(mobile?0:-.176),innerHeight*(mobile?.157:.04),innerWidth,innerHeight);
  line.stations.forEach((b,i)=>{
   const idx=i+3*Math.round((line.at-i)/3);
@@ -108,9 +120,9 @@ function drawStreet(dt){
   // Glide down like a plane, flip around a vertical edge, or spin up like vinyl.
   const lift=1-focus;
   b.position.set(center+gap*12,lift*(i===0?3.1:i===1?-1:-3.5),lift*.7);
-  b.rotation.y=-.16+x*.08+gap*(i===1?3.4:.9);
+  b.rotation.y=-.16+line.lookX*.08+gap*(i===1?3.4:.9);
   b.rotation.z=gap*(i===2?2.65:i===0?-.78:.14);
-  b.scale.setScalar(focus*(1+(i===stationIndex(line.at)?line.hover*.05:0)))
+  b.scale.setScalar(focus*(1+(i===stationIndex(line.at)?line.lean*.05:0)))
  });
  flyBy(center);
  line.train.position.set(center+((line.clock*.0045+12)%44)-26,-2.58,1.5);
@@ -132,9 +144,8 @@ function stationInfo(){
   {opacity:1,translate:'0 0',rotate:'0deg'}
  ],{duration:410,delay:i*55,easing:'ease-out',fill:'backwards'}))
 }
-function glide(){
- line.from=line.at;line.elapsed=0;
- line.duration=reduce?1:Math.min(960,330+530*Math.abs(line.to-line.at))
+function glide(omega=9){
+ line.omega=omega
 }
 function ride(d){
  line.pan=null;line.hover=0;line.to=Math.round(line.to)+d;
@@ -142,11 +153,22 @@ function ride(d){
  glide();
  hit(290+stationIndex(line.to)*130);stationInfo()
 }
+function trackPan(p,e){
+ const dx=p.x-e.clientX,elapsed=e.timeStamp-p.time;
+ const u=dx/p.width,dist=Math.abs(u);
+ p.target=p.start+Math.sign(u)*(dist<.85?dist:1-.15*Math.exp(-((dist-.85)/.15)));
+ p.moved ||= Math.abs(dx)>7;
+ if(elapsed>0){
+  const speed=(p.last-e.clientX)*1000/(elapsed*p.width);
+  p.velocity+=(Math.max(-5,Math.min(5,speed))-p.velocity)*(-Math.expm1(-elapsed/42));
+  p.last=e.clientX;p.time=e.timeStamp
+ }
+}
 function enterStation(){
  project=stationIndex(line.to);go(0)
 }
 function nightLine(){
- buildStreet();line.to=project;line.at=project-(reduce||!renderer?0:.57);line.pan=null;glide();tintCity();line.tint=line.at;
+ buildStreet();line.to=project;line.at=project-(reduce||!renderer?0:.57);line.pan=null;line.v=line.lean=line.lookX=line.lookY=0;glide();tintCity();line.tint=line.at;
  mount.innerHTML='<button id="sign"></button><div class="station"><div id="stopInfo" aria-live="polite"></div><button class="action" id="visit">进入作品　↗</button><div id="rail">'+cases.map(([name],i)=>'<button data-stop="'+i+'">'+name+'</button>').join('')+'</div><small>左右拖动街景　/　滚轮换站</small></div>';
  stationInfo();
  const sign=$('#sign');
@@ -155,20 +177,30 @@ function nightLine(){
  sign.onclick=e=>{if(!e.detail)enterStation()};
  sign.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
-  sign.setPointerCapture(e.pointerId);line.pan={x:e.clientX,y:e.clientY,start:line.at,id:e.pointerId}
+  sign.setPointerCapture(e.pointerId);line.v=0;
+  line.pan={x:e.clientX,y:e.clientY,start:line.at,target:line.at,id:e.pointerId,
+   width:Math.min(innerWidth*.82,Math.max(480,innerHeight*.93),900),
+   time:e.timeStamp,last:e.clientX,velocity:0,moved:false}
  };
  sign.onpointermove=e=>{
   const p=line.pan;
   if(!p){if(!reduce){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5}return}
-  if(!reduce&&p.id===e.pointerId)line.at=p.start+Math.max(-1,Math.min(1,(p.x-e.clientX)/Math.min(innerWidth*.74,560)))
+  if(p.id===e.pointerId)trackPan(p,e)
  };
  sign.onpointerup=e=>{
   const p=line.pan;if(!p||p.id!==e.pointerId)return;
   line.pan=null;
   const dx=p.x-e.clientX;
-  if(Math.abs(dx)>33){line.to=Math.round(p.start);ride(Math.sign(dx))}
-  else glide();
-  if(Math.hypot(dx,p.y-e.clientY)<8){
+  trackPan(p,e);
+  if(p.moved){
+   const base=Math.round(p.start);
+   const projected=p.target+Math.max(-.4,Math.min(.4,p.velocity*.16));
+   const travel=projected-base;
+   const target=base+(Math.abs(p.target-base)>.05&&Math.abs(travel)>.31?Math.sign(travel):0);
+   line.v=reduce?0:Math.max(-4,Math.min(4,p.velocity));
+   if(target!==line.to){line.to=target;line.hover=0;hit(290+stationIndex(target)*130);stationInfo()}
+   glide(13)
+  }else if(Math.hypot(dx,p.y-e.clientY)<8){
    if(!renderer){enterStation();return}
    ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),rideCam);
    if(Math.abs(line.to-line.at)<.35&&ray.intersectObject(line.stations[stationIndex(line.to)].userData.sheet,false).length)enterStation()
