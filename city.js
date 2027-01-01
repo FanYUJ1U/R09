@@ -131,7 +131,7 @@ function drawStreet(dt){
 function stationInfo(){
  clearTrick();updatePass();
  const idx=stationIndex(line.to),[name,cn]=cases[idx];
- $('#stopInfo').innerHTML='<b>R09　/　'+districts[idx][6]+'　 ★　 0'+(idx+1)+'</b><h2>'+name+'</h2><h3>'+cn+'</h3>';
+ $('#stopInfo').innerHTML='<b>R09　/　'+districts[idx][6]+'　 ★　 0'+(idx+1)+'</b><h2 aria-label="'+name+'">'+Array.from(name,(c,n)=>'<span style="--order:'+n+'">'+c+'</span>').join('')+'</h2><h3>'+cn+'</h3>';
  document.querySelectorAll('[data-stop]').forEach((el,i)=>el.setAttribute('aria-pressed',i===idx));
  $('#sign').setAttribute('aria-label','查看 '+name+' 项目');
  if(!renderer){
@@ -170,7 +170,7 @@ function enterStation(){
 }
 function nightLine(){
  buildStreet();line.to=project;line.at=project-(reduce||!renderer?0:.57);line.pan=null;line.v=line.lean=line.lookX=line.lookY=0;glide();tintCity();line.tint=line.at;
- mount.innerHTML='<button id="sign"></button><div class="station"><div id="stopInfo" aria-live="polite"></div><button class="action" id="visit">进入作品　↗</button><div id="rail">'+cases.map(([name],i)=>'<button data-stop="'+i+'">'+name+'</button>').join('')+'</div><small>左右拖动街景　/　滚轮换站</small></div>';
+ mount.innerHTML='<button id="sign"></button><div class="tear" aria-hidden="true"><i></i></div><div class="station"><div id="stopInfo" aria-live="polite"></div><button class="action" id="visit"><i>GO!</i> 进入作品　↗</button><div id="rail">'+cases.map(([name],i)=>'<button data-stop="'+i+'"><sub>0'+(i+1)+'</sub>'+name+'</button>').join('')+'</div><small>左右拖动街景　/　滚轮换站</small></div>';
  setupPass();stationInfo();
  const sign=$('#sign');
  $('#visit').onclick=enterStation;

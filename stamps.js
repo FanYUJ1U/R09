@@ -32,7 +32,7 @@ function pickSky(e){
 }
 function clearTrick(){
  line.trick=-1;line.hot=line.picked=null;clearTimeout(pass.timer);
- const el=$('#pow');if(el)el.replaceChildren()
+ const el=$('#pow');if(el)el.replaceChildren();$('.cutIn')?.remove()
 }
 function playTrick(){
  clearTrick();
@@ -47,6 +47,7 @@ function playTrick(){
  const box=$('#pow');
  box.innerHTML='<div class="trick t'+i+'"><em>'+tag+'</em><strong>'+label+'</strong></div>';
  if(!reduce){
+  mount.insertAdjacentHTML('beforeend',conductor(i));
   const stamp=$('#punch i:nth-child('+(i+1)+')');
   stamp.animate([{transform:'scale(2.6) rotate(-32deg)'},{transform:'scale(.83)'},{transform:'none'}],{duration:420});
   if(before!==7&&pass.mask===7)$('#punch').animate([{translate:'0 0'},{translate:'0 -13px'},{translate:'0 0'}],{duration:480,iterations:2})
@@ -128,4 +129,25 @@ function openPass(){
  dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
  dlg.showModal();
  if(!reduce)dlg.querySelector('svg').animate([{transform:'translateY(60%) rotate(-18deg) scale(.45)',opacity:0},{transform:'rotate(3deg) scale(1.05)',offset:.76},{transform:'none'}],{duration:540,easing:'ease-out'})
+}
+// A hand-inked reaction panel for the conductor from the souvenir ticket.
+function conductor(i){
+ return `<svg class="cutIn" viewBox="0 0 860 300" aria-hidden="true">
+ <defs><clipPath id="inkCut"><path d="M0 50L785 8 695 61 856 36 620 237 0 290Z"/></clipPath>
+ <pattern id="dryInk" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.4" fill="#0c0910"/></pattern></defs>
+ <g clip-path="url(#inkCut)">
+ <path fill="#fff8e5" d="M0 0H860V300H0Z"/>
+ <path fill="#0c0910" d="M0 65L752 17 660 75 818 51 601 225 0 274Z"/>
+ <path fill="#f00931" d="M0 80L664 18 512 115 760 74 574 205 0 251Z"/>
+ <path fill="url(#dryInk)" d="M0 87L450 47 440 182 0 244Z"/>
+ <path fill="#0c0910" d="M94-85L250 8 452-12 634-116 556 154 613 137 524 207 606 197 411 340 144 307 42 191 144 207 76 134 139 154Z"/>
+ <path fill="#fff8e5" d="M102 100Q228 86 312 175Q171 206 102 100M552 56Q416 64 366 154Q504 174 552 56"/>
+ <g fill="#0c0910" class="glance"><path d="M232 95Q279 158 234 186Q194 156 232 95M459 57Q509 114 464 165Q423 129 459 57"/></g>
+ <path fill="#ff1735" d="M314 199L372 194 348 224Z M105 37L575-12 546 13 156 65Z"/>
+ <path fill="#fff8e5" d="M74 83L322 21 604 4 570 16 361 39Z M14 183L239 212 11 201ZM10 249L263 223 0 271ZM445 197L703 113 690 143ZM459 216L653 187 644 203Z"/>
+ <path fill="#0c0910" d="M105 71L520 12 411 50 279 77 152 88Z"/>
+ <path fill="#fff8e5" d="M-4 102L111 114 0 116ZM0 128L158 149 0 136ZM573 100L779 52 692 81Z"/>
+ </g>
+ <g transform="translate(649 194) rotate(8)"><path fill="#fc1239" stroke="#0c0910" stroke-width="10" d="M-23-49L17-27 91-82 58-20 157-14 76 14 109 63 29 36-28 85-8 31-92 44-31-7-78-41-17-22Z"/>
+ <text fill="#fff8e5" stroke="#0c0910" stroke-width="9" paint-order="stroke" font-family="Anton,sans-serif" font-size="85" font-style="italic" text-anchor="middle" x="22" y="34">${['!!','?!','★'][i]}</text></g></svg>`
 }

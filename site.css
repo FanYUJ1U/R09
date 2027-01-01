@@ -334,3 +334,73 @@ body[data-room=CITY] #room:before{content:"";position:fixed;inset:0;pointer-even
 @media(max-width:350px){
  #collect button,#collect #punch{font-size:11px;padding:4px}
 }
+/* Torn screen print behind the station names. Keep the canvas draggable. */
+.tear,.tear:before,.tear:after,.tear i{position:fixed;inset:0;pointer-events:none}
+.tear{--cut:polygon(0 0,39% 0,30% 22%,42% 15%,32% 32%,46% 26%,33% 46%,39% 43%,28% 70%,39% 62%,21% 100%,0 100%);background:#0c0a10;clip-path:var(--cut)}
+.tear:before,.tear:after{content:"";clip-path:var(--cut);background:#fff5df;translate:-1.1vw 0}
+.tear:after{background:radial-gradient(#35061080 1px,transparent 1.5px) 0 0/5px 5px,linear-gradient(120deg,#fa002b 10%,#ba0025 40%);translate:-2vw 0}
+.tear i{z-index:1;background:#0d0911;clip-path:polygon(0 69%,33% 57%,16% 69%,34% 62%,0 86%,0 79%,15% 70%,0 76%)}
+body[data-room=CITY] .station{left:5.5%;transform:translateY(-50%) rotate(-9deg)}
+#inner .station h2{font-size:min(10vw,18vh);margin:.12em 0 .14em;letter-spacing:-.055em;rotate:-1deg}
+#inner .station h2 span{display:inline-block;position:relative;transform:rotate(var(--angle,-5deg)) translateY(var(--up,0));transform-origin:50% 80%;text-shadow:.045em .045em #0a0710}
+#inner .station h2 span:nth-child(even){--angle:6deg;--up:.04em;font-size:.89em}
+#inner .station h2 span:nth-child(3n){--angle:-7deg;--up:-.01em}
+#inner .station h2 span:nth-child(2){background:var(--p);color:#100c19;text-shadow:none;-webkit-text-stroke:0;line-height:.97;padding:0 .052em .02em 0;box-shadow:.05em .045em #100c19;margin-inline:.045em}
+#inner .station h2:before{inset:-.09em -.32em -.09em -.22em;clip-path:polygon(0 0,89% 8%,100% 2%,92% 49%,100% 38%,86% 100%,22% 90%,2% 100%,7% 39%)}
+#inner .station h2:after{z-index:2;right:-.5em;top:-.13em;color:#ff1036}
+#inner .station h3{transform:rotate(4deg);margin-left:6%;padding:3px 15px;letter-spacing:.05em}
+body[data-room=CITY] #stopInfo b{transform:rotate(3deg);padding:6px 14px;color:#fff;font-size:clamp(12px,1vw,17px)}
+#visit{background:#100c19;color:var(--p);transform:rotate(4deg) skew(-9deg);padding:5px 24px 5px 5px;border:none;box-shadow:5px 4px var(--p);margin:22px 0 25px}
+#visit i{display:inline-block;font:italic 30px/1 Anton;padding:4px 9px 3px 4px;vertical-align:middle;color:var(--p);background:#e80029;transform:rotate(-6deg);margin-right:8px}
+#visit:hover{background:var(--p);color:var(--k);transform:rotate(-2deg) scale(1.09);box-shadow:5px 4px var(--k)}
+#rail{gap:4px;transform:rotate(3deg)}
+#rail:before{display:none}
+body[data-room=CITY] #rail button{clip-path:polygon(8% 4%,100% 0,93% 93%,0 100%);border:none;background:#100c19;color:var(--p);font-size:clamp(19px,1.9vw,37px);padding:8px 17px;transform:rotate(3deg);box-shadow:none}
+#rail sub{font:bold 11px monospace;color:#ff3454;margin-right:5px;vertical-align:top}
+body[data-room=CITY] #rail button:nth-child(2){transform:rotate(-5deg)}
+body[data-room=CITY] #rail button:is([aria-pressed=true],:hover){color:#100c19;background:var(--p);transform:rotate(-5deg) translateY(-4px) scale(1.08)}
+body[data-room=CITY] #rail button:hover{transform:rotate(-8deg) translateY(-6px) scale(1.12)}
+.station small{transform:rotate(4deg)}
+@media(max-height:650px){
+ #visit{margin:14px 0 18px}
+ #visit i{font-size:22px}
+}
+@media(max-aspect-ratio:1/1){
+ .tear{--cut:polygon(0 53%,27% 55%,20% 58%,90% 48%,73% 55%,100% 52%,100% 100%,0 100%)}
+ .tear:before{translate:0 1vh}.tear:after{translate:0 1.7vh}
+ body[data-room=CITY] .station{transform:rotate(-7deg);left:8%;top:57%}
+ #inner .station h2{font-size:min(16vw,9.4svh);margin:8px 0}
+ #visit{margin:6px 0 14px;padding:3px 13px 3px 4px}
+ #visit i{font-size:20px}
+ body[data-room=CITY] #rail button{padding:6px 12px;font-size:18px}
+ body[data-room=CITY] #stopInfo b{font-size:11px}
+ .station small{display:none}
+}
+@media(max-height:600px) and (orientation:portrait){
+ body[data-room=CITY] .station{top:56%}
+ #visit{margin:3px 0 10px}
+ #visit i{font-size:16px}
+ body[data-room=CITY] #rail button{font-size:16px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ body[data-room=CITY] #rail button{font-size:16px;padding:5px 10px}
+ #visit{margin:8px 0 12px;padding:3px 12px 3px 4px}
+ #visit i{font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #inner .station h2 span{animation:paste .37s calc(var(--order)*38ms) backwards}
+ @keyframes paste{from{opacity:0;translate:-.25em .18em;scale:1.38;rotate:-13deg}65%{opacity:1;translate:.02em 0;scale:.91;rotate:3deg}}
+ .tear{animation:tearIn .48s cubic-bezier(.14,.82,.24,1) backwards}
+ @keyframes tearIn{from{translate:-45% 12%;rotate:-8deg}}
+}
+.cutIn{width:min(68vw,110vh);position:fixed;left:-3%;top:18%;pointer-events:none;transform:rotate(-8deg);animation:inkPanel 1.04s both;filter:drop-shadow(6px 8px #100c19)}
+@keyframes inkPanel{0%{translate:-100% 16%;opacity:0}16%{translate:2% 0;opacity:1}23%{translate:0 0}74%{translate:-1% 2%;opacity:1}100%{translate:-105% 15%;opacity:0}}
+.glance{animation:quickLook .85s both}
+@keyframes quickLook{0%,28%{translate:-12px 0}38%,100%{translate:16px 0}}
+.trick:before{content:"";position:absolute;inset:-25% -22%;z-index:-1;background:#100c19;clip-path:polygon(0 46%,24% 40%,8% 9%,35% 27%,32% 0,51% 25%,73% 2%,70% 26%,100% 13%,85% 41%,100% 59%,78% 63%,87% 90%,54% 76%,36% 97%,37% 78%,5% 91%,24% 62%)}
+.trick{position:relative;isolation:isolate}
+.trick strong{background:#f50632;color:white}
+@media(max-aspect-ratio:1/1){.cutIn{top:12%;width:99vw}}
+#inner .station h2 span:nth-child(2){padding:0 .095em .02em .04em;margin-inline:.05em;--angle:4deg}
+#inner .station h2 span:nth-child(4){margin-left:.035em;--angle:3deg}
+@media(max-aspect-ratio:1/1){.tear{--cut:polygon(0 54%,27% 56%,20% 59%,94% 51%,77% 56%,100% 54%,100% 100%,0 100%)}}
