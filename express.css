@@ -100,3 +100,62 @@
 #scraps{position:fixed;inset:0;overflow:hidden;z-index:10;pointer-events:none}
 #scraps span{position:absolute;clip-path:polygon(3% 4%,100% 0,93% 95%,0 100%);text-align:center;background:#100d15;color:var(--p);font:1em Anton}
 #scraps span:nth-child(even){background:var(--p);color:#100d15}
+/* Keep character art independent of the skills panel. */
+.inkCat .cap{animation:none}
+.inkCat :is(.eyes,.paw,.cap,.face,.gaze){transform-box:fill-box;transform-origin:center}
+.inkCat .gaze{transition:translate .1s linear}
+@media(prefers-reduced-motion:no-preference){
+ #nine:not(.sleep) .eyes{animation:catBlink 5.2s infinite}
+ @keyframes catBlink{0%,54%,57%,100%{scale:1}55.5%{scale:1 .06}}
+}
+body.boarding:after{content:"";position:fixed;inset:0;background:#100d15;z-index:30;pointer-events:none;animation:veil .01s 4s forwards}
+@keyframes veil{to{opacity:0}}
+body:has(#departure[open]):after{display:none}
+#departure{border:none;inset:0;margin:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden;background:#100d15;color:#fff5df;animation:depart 3.5s both;isolation:isolate}
+#departure::backdrop{background:none}
+#departure button{position:absolute;right:4%;bottom:5%;font:700 14px Arial;color:#fff5df;background:#100d15;border:2px solid #fff5df;padding:10px 18px;transform:skew(-9deg);z-index:6}
+#departure button:hover{background:#fff5df;color:#100d15}
+.redPrint,.rays,.opSlit{position:absolute;inset:0;pointer-events:none}
+.redPrint{background:radial-gradient(#5c031c88 1px,transparent 1.6px) 0 0/5px 5px,#fa0630;clip-path:polygon(0 18%,42% 0,34% 12%,100% 0,100% 75%,65% 100%,74% 87%,0 100%);animation:printIn .43s .38s backwards}
+.rays{background:repeating-conic-gradient(from 18deg at 66% 50%,#fff5df 0 .6deg,transparent .63deg 5deg,#100d15 5.1deg 6.3deg,transparent 6.4deg 14deg);mask-image:radial-gradient(ellipse at 66% 50%,transparent 32%,black 97%);animation:printIn .5s .47s backwards}
+.opSlit{display:grid;place-items:center;background:#100d15;animation:shutter 1s ease-in-out both}
+.opSlit b{display:grid;place-items:center;color:#100d15;font:12vmin Anton;width:44vmin;aspect-ratio:1;background:#ffcd52;clip-path:polygon(50% 1%,64% 33%,99% 36%,72% 60%,81% 96%,50% 77%,17% 96%,28% 60%,1% 36%,37% 33%);animation:opBadge .92s both}
+.opDisc{position:absolute;display:grid;place-items:center;width:min(65vw,88svh);aspect-ratio:1;left:67%;top:52%;translate:-50% -50%;border-radius:50%;background:repeating-radial-gradient(#100d15 0 5px,#312939 5px 6px);border:.75vmin solid #fff5df;outline:2vmin dashed #100d15;animation:opDisc 3.5s both}
+.opDisc b{display:grid;place-items:center;background:#fb0937;font:bold 21vmin/1 Arial;width:36%;aspect-ratio:1;border-radius:50%}
+.opArt{position:absolute;bottom:-10%;right:4%;width:min(58vw,91svh);rotate:7deg;animation:opCat 3.5s both}
+.opArt svg{display:block;overflow:visible}
+.opArt .yawn{opacity:0}
+.opArt .eyes{animation:opEyes 3.5s both}
+.opArt .cap{animation:opHat 3.5s both}
+.opArt .paw{animation:opPaw 3.5s both}
+.opName{position:absolute;left:9%;top:50%;translate:0 -50%;rotate:-10deg;transform:skew(-7deg);font:min(14vw,25vh)/.96 Anton;letter-spacing:-.04em}
+.opName>*{display:table;animation:opType .39s 1.08s backwards}
+.opName div{color:#fff5df;-webkit-text-stroke:.09em #100d15;paint-order:stroke fill;text-shadow:.05em .06em #100d15}
+.opName div+div{animation-delay:1.26s;color:#100d15;-webkit-text-stroke-color:#fff5df}
+.opName i{color:#ff0434;font:bold .52em Arial;vertical-align:top;margin-left:.17em}
+.opName small,.opName strong{background:#fff5df;color:#100d15;font:900 clamp(13px,1.5vw,28px) Arial;padding:6px 16px;letter-spacing:.06em;margin:.55em 0;animation-delay:.97s}
+.opName strong{background:#100d15;color:#fff5df;animation-delay:1.46s;rotate:5deg}
+@keyframes depart{0%,82%{clip-path:polygon(-50% 0,100% 0,150% 100%,0 100%)}100%{clip-path:polygon(100% 0,100% 0,150% 100%,150% 100%)}}
+@keyframes printIn{from{translate:-110% 22%}}
+@keyframes opBadge{0%{scale:.06;rotate:-95deg}47%{scale:1.12;rotate:8deg}65%{scale:1;rotate:0deg}100%{scale:4;rotate:25deg}}
+@keyframes shutter{0%,54%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(0 67%,100% 33%,100% 33%,0 67%)}}
+@keyframes opCat{0%,17%{translate:45% 116%}34%{translate:-1% -4%}40%,72%{translate:0 0}86%,100%{translate:100% 115%}}
+@keyframes opHat{0%,34%,67%,100%{transform:none}47%,55%{transform:translate(-16px,-46px) rotate(-8deg)}}
+@keyframes opEyes{0%,28%{scale:1 .04}33%,58%,64%,100%{scale:1}61%{scale:1 .06}}
+@keyframes opPaw{0%,46%{transform:none}57%{transform:translate(24px,-16px) rotate(11deg)}65%{transform:rotate(9deg)}75%{transform:translate(4px,-18px) scale(1.14)}}
+@keyframes opType{from{opacity:0;scale:1.65;translate:-45% 0}72%{scale:.93}to{scale:1}}
+@keyframes opDisc{0%,15%{scale:.25;rotate:-125deg}41%{scale:1;rotate:-40deg}73%{scale:1;rotate:5deg}88%,100%{scale:2.8;rotate:105deg}}
+@media(max-aspect-ratio:1/1){
+ .opArt{width:min(92vw,61svh);right:0;bottom:0}
+ .opName{top:25%;left:8%;font-size:min(19vw,13svh)}
+ .opDisc{left:53%;top:69%;width:min(96vw,62svh)}
+ .opDisc b{font-size:19vw}
+ .opName small,.opName strong{font-size:12px;padding:4px 10px}
+ #departure button{right:5%;bottom:4%;font-size:12px}
+}
+@media(max-aspect-ratio:1/1){
+ .opName{top:21%;left:10%;font-size:min(23vw,12svh)}
+ .opName small,.opName strong{margin:.32em 0}
+ .opArt{width:min(92vw,56svh);bottom:-2%}
+}
+@media(max-aspect-ratio:1/2){.opName{top:23%;font-size:24vw}}
