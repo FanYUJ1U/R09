@@ -131,7 +131,7 @@ body:has(#departure[open]):after{display:none}
 .opName{position:absolute;left:9%;top:50%;translate:0 -50%;rotate:-10deg;transform:skew(-7deg);font:min(14vw,25vh)/.96 Anton;letter-spacing:-.04em}
 .opName>*{display:table;animation:opType .39s 1.08s backwards}
 .opName div{color:#fff5df;-webkit-text-stroke:.09em #100d15;paint-order:stroke fill;text-shadow:.05em .06em #100d15}
-.opName div+div{animation-delay:1.26s;color:#100d15;-webkit-text-stroke-color:#fff5df}
+.opName div+div{animation-delay:1.26s;color:#ffda64;letter-spacing:.012em;-webkit-text-stroke:.058em #100d15;text-shadow:.025em .035em #100d15}
 .opName i{color:#ff0434;font:bold .52em Arial;vertical-align:top;margin-left:.17em}
 .opName small,.opName strong{background:#fff5df;color:#100d15;font:900 clamp(13px,1.5vw,28px) Arial;padding:6px 16px;letter-spacing:.06em;margin:.55em 0;animation-delay:.97s}
 .opName strong{background:#100d15;color:#fff5df;animation-delay:1.46s;rotate:5deg}
@@ -159,3 +159,8 @@ body:has(#departure[open]):after{display:none}
  .opArt{width:min(92vw,56svh);bottom:-2%}
 }
 @media(max-aspect-ratio:1/2){.opName{top:23%;font-size:24vw}}
+.opName div+div i{text-shadow:none;-webkit-text-stroke:.065em #fff5df}.opName strong{font-size:clamp(14px,1.65vw,28px);letter-spacing:.08em}
+@media(max-aspect-ratio:1/1){
+ #departure button{bottom:auto;top:max(12px,env(safe-area-inset-top));right:4%;padding:8px 11px}
+ .opName strong{font-size:12px}
+}

@@ -13,20 +13,33 @@ const kitty=`<svg class="inkCat" viewBox="0 0 640 680" aria-hidden="true" fill="
  <path fill="#fa0c3b" stroke="#100d15" stroke-width="7" d="M288 456L324 444 358 461 330 501 306 494Z"/>
  <circle cx="315" cy="589" r="10" fill="#ffcc57"/><circle cx="307" cy="638" r="10" fill="#ffcc57"/>
  <g class="face">
- <path d="M120 265L91 82 244 166Q319 141 405 168L558 73 526 263 574 238 529 308 581 299Q497 434 320 440Q133 438 52 318L107 322 58 256Z" stroke="#fff6df" stroke-width="14" stroke-linejoin="round"/>
- <path d="M119 126L201 171 140 222ZM532 117L456 179 505 208Z" fill="#fb0736"/>
- <path fill="#403343" d="M99 274L165 320 112 311 153 346 91 316 121 316ZM535 267L483 314 525 303 490 333 553 303 519 310ZM133 229L155 212 147 189 170 208ZM492 202L519 162 507 206 521 203 499 227Z"/>
- <path fill="#ff1640" d="M168 229L286 267 255 249 264 248 199 225ZM392 247L484 214 445 220 454 211Z"/>
- <g class="eyes" fill="#fff6df"><path d="M121 252Q238 230 304 330Q179 352 121 252M512 241Q389 237 345 325Q452 342 512 241"/>
- <path fill="#f7ba37" d="M143 263Q229 249 288 324Q200 330 143 263M491 250Q399 254 361 318Q439 326 491 250"/>
- <g class="gaze" fill="#100d15"><path d="M220 250Q269 303 224 337Q177 299 220 250M411 243Q468 284 420 329Q369 296 411 243"/>
- <circle cx="230" cy="308" r="5" fill="#fff"/><circle cx="432" cy="300" r="5" fill="#fff"/>
- <path fill="#fff6df" d="M213 276L217 287 233 290 218 294 214 307 209 295 199 290 209 287ZM411 269L416 281 428 284 416 288 412 301 406 289 395 284 406 280Z"/></g></g>
- <path d="M297 344L350 342 325 364Z" fill="#ff153b"/>
- <path d="M280 370Q307 396 325 364Q345 389 370 364M135 351L18 336M145 368L42 396M490 345L601 316M498 359L628 375" fill="none" stroke="#fff6df" stroke-width="9"/>
- <path fill="#fff6df" d="M283 375L299 381 292 394ZM356 377L368 369 367 387ZM186 364L226 358 196 371ZM446 353L471 351 451 360Z"/>
- <path fill="#fff" d="M310 347L336 346 324 351Z"/>
- <ellipse class="yawn" cx="325" cy="386" rx="21" ry="24" fill="#f70b34"/>
+ <path d="M122 248Q88 168 66 66Q140 76 242 162Q323 136 395 158Q480 79 560 51Q553 171 518 246L548 233 528 286 564 275Q545 318 505 348L532 350Q428 442 318 445Q177 435 83 353L123 350 69 301 108 305 78 259Z" stroke="#fff6df" stroke-width="12" stroke-linejoin="round"/>
+ <path fill="#382e44" d="M83 89L207 173 140 231ZM430 162L543 76 496 220ZM92 284L148 314 124 286 199 347 154 341 188 365 116 326 134 327ZM531 253L497 290 524 280 468 329 498 322 436 353 458 330 438 338Z"/>
+ <path fill="#fa153d" d="M100 111Q152 135 192 180L162 172 148 202ZM454 161Q491 124 532 98L503 185 491 153Z"/>
+ <path fill="#fff4da" d="M114 145L157 189 138 180 144 211ZM504 151L525 125 500 207 487 186 500 190Z"/>
+ <path fill="#433249" d="M149 228L239 199 210 232 276 207 251 244 322 208 308 247 397 197 372 232 449 198 418 233 480 216 463 201 467 157 173 185Z"/>
+ <path fill="#ed1037" d="M136 242Q186 212 263 261L221 246 228 256ZM363 242L444 198 425 217 478 205Z"/>
+ <g class="eyes">
+ <path fill="#fff5dc" d="M126 252Q212 221 291 313L310 329Q179 374 139 271L115 265 149 265ZM495 224Q410 208 350 294L331 316Q459 355 486 246L510 236 475 241Z"/>
+ <path fill="#ef931f" d="M159 254Q229 248 288 322Q187 346 159 254M467 229Q401 228 350 309Q446 333 467 229"/>
+ <path fill="#ffd653" d="M169 275Q215 292 267 302L286 322Q202 345 169 275M460 255L358 298 350 309Q426 332 460 255"/>
+ <path fill="#fff2b9" d="M182 301Q213 322 259 322Q211 331 182 301M450 275Q421 301 383 308Q421 314 450 275"/>
+ <g class="gaze">
+ <path d="M213 258Q261 277 238 334Q182 323 213 258M408 240Q452 269 414 319Q371 294 408 240Z"/>
+ <path fill="#fff" d="M210 265L216 279 231 282 218 288 214 304 208 290 195 286 207 279ZM401 251L407 265 422 268 409 274 405 290 399 276 386 272 398 265Z"/>
+ <circle cx="232" cy="311" r="5" fill="#fff"/><circle cx="423" cy="298" r="5" fill="#fff"/>
+ </g></g>
+ <path fill="#fff5dc" d="M108 322L189 359 159 356 183 372ZM467 339L536 292 504 329 518 324 477 356Z"/>
+ <path fill="#ff2042" d="M296 346Q317 339 343 344L321 362Z"/>
+ <path fill="#ffc0ae" d="M302 347L321 345 309 351Z"/>
+ <path fill="#fff5dc" d="M269 365Q300 381 321 357Q352 378 393 343Q372 391 323 402Q296 401 269 365Z"/>
+ <path d="M290 375Q309 380 322 369Q341 379 374 360Q329 413 290 375"/>
+ <path fill="#fa2448" d="M309 389Q326 377 346 383Q324 397 309 389Z"/>
+ <path fill="#fff5dc" d="M347 370L367 361 362 382Z"/>
+ <path fill="#fff6df" d="M190 362L26 334 47 330 159 344ZM195 374L32 391 57 381ZM437 339L603 280 589 295ZM442 349L599 329 574 340Z"/>
+ <path fill="#fa173a" d="M194 345L223 365 201 357ZM219 345L241 360 223 354ZM413 333L398 350 415 342ZM436 325L420 342 436 334Z"/>
+ <ellipse class="yawn" cx="325" cy="383" rx="28" ry="27" fill="#f70b34"/>
+ <g transform="translate(14 9) rotate(-5 299 162) translate(36 9) scale(.86 .94)">
  <g class="cap" stroke="#fff6df" stroke-width="9">
  <path d="M150 184L87 91 305 16 535 78 473 166 231 222Z"/>
  <path fill="#342a39" stroke="none" d="M109 96L300 29 497 80 319 55 219 103 178 96 138 135ZM373 112L508 83 480 118Z"/>
@@ -38,14 +51,18 @@ const kitty=`<svg class="inkCat" viewBox="0 0 640 680" aria-hidden="true" fill="
  <path fill="#ffcf57" stroke="#100d15" d="M294 45L313 83 361 81 327 113 340 155 295 135 256 161 262 119 226 95 273 88Z"/>
  <path fill="#fff3ab" stroke="none" d="M294 57L297 106 263 144 274 116 237 98 280 94Z"/>
  <text x="284" y="121" stroke="none" font-family="Anton,sans-serif" font-size="26">09</text>
- <path d="M192 212L433 174 375 196Z" fill="#fff6df" stroke="none"/></g></g>
- <g class="paw" stroke="#fff6df" stroke-width="11">
- <path d="M367 663Q328 565 421 495Q374 448 398 413Q418 385 450 409Q432 326 485 320Q523 312 524 352Q580 305 596 378Q650 370 627 437Q628 545 533 566L538 675Z"/>
- <path fill="#423442" stroke="none" d="M370 647L388 562 423 530 393 541 404 515 463 541 443 559 467 557 423 581ZM557 542L603 478 571 499 615 449 588 513Z"/>
+ <path d="M192 212L433 174 375 196Z" fill="#fff6df" stroke="none"/></g></g></g>
+ <g class="paw" stroke="#fff6df" stroke-width="11" stroke-linejoin="round">
+ <path d="M370 672Q348 568 436 513Q381 479 400 429Q410 408 437 415Q423 364 460 349Q486 337 506 370Q525 318 563 342Q579 352 575 385Q607 361 623 397Q647 463 578 521L591 528 561 546 571 551 534 571 541 672Z"/>
+ <g stroke="none">
+ <path fill="#423442" d="M375 652L393 563 427 537 418 559 471 539 416 590ZM527 600L491 572 524 577 505 551 549 548 532 558Z"/>
  <path fill="none" stroke="#ffcc57" stroke-width="7" d="M380 603L519 635M378 619L519 651"/>
- <path fill="#fb163d" stroke="none" d="M459 474Q479 380 546 430Q610 499 559 495L510 490Q441 532 459 474"/>
- <path fill="#ff857a" stroke="none" d="M465 471Q476 425 507 424Q482 436 478 464ZM518 428Q538 425 554 452L534 444Z"/>
- <g fill="#fff6df" stroke="none"><ellipse cx="485" cy="376" rx="17" ry="25"/><ellipse cx="556" cy="379" rx="17" ry="26"/><ellipse cx="601" cy="415" rx="13" ry="19"/><ellipse cx="435" cy="436" rx="12" ry="17"/></g></g>
+ <path fill="#b80731" d="M461 485Q456 465 485 452Q492 427 514 429Q539 431 543 450Q571 455 563 485Q559 506 535 500Q510 492 491 504Q463 511 461 485Z"/>
+ <path fill="#ff3657" d="M460 478Q458 461 484 448Q496 419 517 424Q534 427 542 444Q563 447 563 472Q558 490 539 486Q516 478 489 490Q461 501 460 478Z"/>
+ <g fill="#ff3657"><ellipse cx="472" cy="390" rx="20" ry="28" transform="rotate(-17 472 390)"/><ellipse cx="539" cy="382" rx="21" ry="29" transform="rotate(12 539 382)"/><ellipse cx="593" cy="419" rx="17" ry="24" transform="rotate(26 593 419)"/><ellipse cx="431" cy="451" rx="15" ry="22" transform="rotate(-22 431 451)"/></g>
+ <path fill="#ffac90" d="M466 478Q467 460 484 457L475 474ZM495 446Q507 419 529 440L510 436ZM454 389Q452 364 471 366L462 375ZM523 384Q522 355 542 358L532 367ZM580 418Q582 397 599 400L589 405ZM419 451Q413 436 428 435L423 445Z"/>
+ <path fill="#fff5dc" d="M574 364L582 377 596 379 583 387 579 403 572 390 558 386 570 380Z"/>
+ </g></g>
  </svg>`;
 const express=document.createElement('dialog');
 express.id='express';express.setAttribute('aria-label','玖号导览');
@@ -94,7 +111,7 @@ express.onclose=()=>{clearTimeout(snooze);clearTimeout(calm);conductorBtn.classL
 express.onpointermove=e=>{
  wake();
  if(!reduce){
-  conductorBtn.style.setProperty('--gx',(e.clientX/innerWidth-.68)*28+'px');
+  conductorBtn.style.setProperty('--gx',(e.clientX/innerWidth-.62)*19+'px');
   conductorBtn.style.setProperty('--gy',(e.clientY/innerHeight-.42)*13+'px')
  }
 };
