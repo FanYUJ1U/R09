@@ -393,14 +393,26 @@ body[data-room=CITY] #rail button:hover{transform:rotate(-8deg) translateY(-6px)
  .tear{animation:tearIn .48s cubic-bezier(.14,.82,.24,1) backwards}
  @keyframes tearIn{from{translate:-45% 12%;rotate:-8deg}}
 }
-.cutIn{width:min(68vw,110vh);position:fixed;left:-3%;top:18%;pointer-events:none;transform:rotate(-8deg);animation:inkPanel 1.04s both;filter:drop-shadow(6px 8px #100c19)}
-@keyframes inkPanel{0%{translate:-100% 16%;opacity:0}16%{translate:2% 0;opacity:1}23%{translate:0 0}74%{translate:-1% 2%;opacity:1}100%{translate:-105% 15%;opacity:0}}
-.glance{animation:quickLook .85s both}
-@keyframes quickLook{0%,28%{translate:-12px 0}38%,100%{translate:16px 0}}
 .trick:before{content:"";position:absolute;inset:-25% -22%;z-index:-1;background:#100c19;clip-path:polygon(0 46%,24% 40%,8% 9%,35% 27%,32% 0,51% 25%,73% 2%,70% 26%,100% 13%,85% 41%,100% 59%,78% 63%,87% 90%,54% 76%,36% 97%,37% 78%,5% 91%,24% 62%)}
 .trick{position:relative;isolation:isolate}
 .trick strong{background:#f50632;color:white}
-@media(max-aspect-ratio:1/1){.cutIn{top:12%;width:99vw}}
+
 #inner .station h2 span:nth-child(2){padding:0 .095em .02em .04em;margin-inline:.05em;--angle:4deg}
 #inner .station h2 span:nth-child(4){margin-left:.035em;--angle:3deg}
 @media(max-aspect-ratio:1/1){.tear{--cut:polygon(0 54%,27% 56%,20% 59%,94% 51%,77% 56%,100% 54%,100% 100%,0 100%)}}
+.cutIn{position:fixed;pointer-events:none;top:20%;left:-3.5vw;width:min(58vw,93vh);overflow:visible;transform:rotate(-7deg);animation:inkPanel 1.18s both;filter:drop-shadow(6px 8px #100c19)}
+.glance{animation:quickLook 1.18s both}
+.blink{transform-origin:365px 155px;animation:openEye 1.18s both}
+.spark{animation:eyeLight 1.18s both}
+@keyframes inkPanel{
+ 0%{clip-path:inset(49% 100% 49% -5%);translate:-18% 6%}
+ 14%{clip-path:inset(-10% -6% -10% -5%);translate:1% 0}
+ 22%{translate:0 0}
+ 78%{clip-path:inset(-10% -6% -10% -5%);translate:2% -1%}
+ 100%{clip-path:inset(50% -6% 50% 100%);translate:13% -4%}
+}
+@keyframes quickLook{0%,19%{translate:-62px 0}29%{translate:26px 1px}37%,100%{translate:14px 0}}
+@keyframes openEye{0%,11%{scale:1 .05}23%{scale:1 1.12}30%,78%{scale:1 1}100%{scale:1 .12}}
+@keyframes eyeLight{0%,25%{scale:0;rotate:-32deg}36%{scale:1.28;rotate:8deg}44%,74%{scale:.91;rotate:0deg}88%,100%{scale:0}}
+@media(prefers-reduced-motion:no-preference){.trick{animation-delay:.32s;animation-duration:2.16s}}
+@media(max-aspect-ratio:1/1){.cutIn{top:13%;width:98vw;left:-6vw}#pow{top:45%}}

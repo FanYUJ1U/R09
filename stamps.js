@@ -40,7 +40,7 @@ function playTrick(){
  pass.mask|=1<<i;
  try{localStorage.setItem('r09-night-pass',String(pass.mask))}catch{}
  updatePass();hit([630,870,160][i]);
- line.started=line.clock*.001;line.trick=reduce?-1:i;
+ line.started=line.clock*.001+.28;line.trick=reduce?-1:i;
  const readings=['星星 · 试试那个没把握的点子','月亮 · 今晚，绕一段远路','太阳 · 把草稿晒出来','愚者 · 先迈出第一步'];
  const label=['纸飞机起飞','', '黑胶回旋'][i]||readings[pass.reading++%readings.length];
  const tag=['WHOOSH!','ARCANA','SPIN!'][i];
@@ -52,7 +52,7 @@ function playTrick(){
   stamp.animate([{transform:'scale(2.6) rotate(-32deg)'},{transform:'scale(.83)'},{transform:'none'}],{duration:420});
   if(before!==7&&pass.mask===7)$('#punch').animate([{translate:'0 0'},{translate:'0 -13px'},{translate:'0 0'}],{duration:480,iterations:2})
  }
- pass.timer=setTimeout(clearTrick,2300)
+ pass.timer=setTimeout(clearTrick,2600)
 }
 function perform(obj,i,j,center,t){
  const p=Math.max(0,Math.min(1,(t-j*.038)/1.65)),q=Math.sin(Math.PI*p)**2;
@@ -130,24 +130,44 @@ function openPass(){
  dlg.showModal();
  if(!reduce)dlg.querySelector('svg').animate([{transform:'translateY(60%) rotate(-18deg) scale(.45)',opacity:0},{transform:'rotate(3deg) scale(1.05)',offset:.76},{transform:'none'}],{duration:540,easing:'ease-out'})
 }
-// A hand-inked reaction panel for the conductor from the souvenir ticket.
+// A single eye follows the object. All ink stays inside the torn paper.
 function conductor(i){
- return `<svg class="cutIn" viewBox="0 0 860 300" aria-hidden="true">
- <defs><clipPath id="inkCut"><path d="M0 50L785 8 695 61 856 36 620 237 0 290Z"/></clipPath>
- <pattern id="dryInk" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.4" fill="#0c0910"/></pattern></defs>
+ const glint=[
+  '<path d="M-48-12L50-33 0 39-11 11-27 25-21 2Z"/><path d="M-21 2L50-33-11 11-27 25Z" fill="#e81034"/>',
+  '<path d="M0-49Q6-8 44 0Q6 9 0 49Q-7 8-44 0Q-7-9 0-49Z"/>',
+  '<circle r="32" fill="none" stroke="#fff" stroke-width="7"/><path d="M0-24L6-7 24-7 10 4 15 22 0 11-15 22-10 4-24-7-6-7Z"/>'
+ ][i];
+ return `<svg class="cutIn" viewBox="0 0 900 320" aria-hidden="true">
+ <defs>
+ <path id="rim" d="M-20 68L860 6 765 55 910 31 652 247 316 266 390 248-20 315Z"/>
+ <clipPath id="inkCut"><use href="#rim"/></clipPath>
+ <path id="lid" d="M128 93Q311 70 573 184Q305 272 128 93"/>
+ <clipPath id="eyeCut"><use href="#lid"/></clipPath>
+ <pattern id="dryInk" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><circle cx="3" cy="3" r="2.3" fill="#120914"/></pattern>
+ </defs>
+ <use href="#rim" fill="#100b13" stroke="#100b13" stroke-width="20"/>
  <g clip-path="url(#inkCut)">
- <path fill="#fff8e5" d="M0 0H860V300H0Z"/>
- <path fill="#0c0910" d="M0 65L752 17 660 75 818 51 601 225 0 274Z"/>
- <path fill="#f00931" d="M0 80L664 18 512 115 760 74 574 205 0 251Z"/>
- <path fill="url(#dryInk)" d="M0 87L450 47 440 182 0 244Z"/>
- <path fill="#0c0910" d="M94-85L250 8 452-12 634-116 556 154 613 137 524 207 606 197 411 340 144 307 42 191 144 207 76 134 139 154Z"/>
- <path fill="#fff8e5" d="M102 100Q228 86 312 175Q171 206 102 100M552 56Q416 64 366 154Q504 174 552 56"/>
- <g fill="#0c0910" class="glance"><path d="M232 95Q279 158 234 186Q194 156 232 95M459 57Q509 114 464 165Q423 129 459 57"/></g>
- <path fill="#ff1735" d="M314 199L372 194 348 224Z M105 37L575-12 546 13 156 65Z"/>
- <path fill="#fff8e5" d="M74 83L322 21 604 4 570 16 361 39Z M14 183L239 212 11 201ZM10 249L263 223 0 271ZM445 197L703 113 690 143ZM459 216L653 187 644 203Z"/>
- <path fill="#0c0910" d="M105 71L520 12 411 50 279 77 152 88Z"/>
- <path fill="#fff8e5" d="M-4 102L111 114 0 116ZM0 128L158 149 0 136ZM573 100L779 52 692 81Z"/>
+ <path fill="#f20631" d="M0 0H900V320H0Z"/>
+ <path fill="url(#dryInk)" d="M0 0H887L85 249 0 310Z"/>
+ <path fill="#100b13" d="M-5 17L130 65 440-20 775-23 633 123 701 112 626 166 788 172 468 334 115 320 179 264 49 269 136 234 8 196 132 202 68 165 183 181 22 58Z"/>
+ <path fill="#fff4dc" d="M62 46L523 54 313 68 217 64ZM0 258L228 214 112 245ZM47 297L266 233 164 274ZM575 100L793 42 667 88ZM25 125L161 139 10 138Z"/>
+ <path fill="#ef1234" d="M180 34L589 44 436 66 537 78 310 59ZM138 157Q284 262 469 215Q273 280 138 157Z"/>
+ <path d="M126 81Q330 54 581 173L506 117 590 139 454 54 342 72Z" fill="#100b13"/>
+ <g class="blink">
+ <use href="#lid" fill="#fff6de"/>
+ <g clip-path="url(#eyeCut)">
+ <g class="glance">
+ <circle cx="367" cy="148" r="102" fill="${['#ffb627','#51e3ff','#ff2847'][i]}" stroke="#100b13" stroke-width="12"/>
+ <circle cx="367" cy="148" r="86" fill="none" stroke="#100b13" stroke-width="10" stroke-dasharray="2 6"/>
+ <path d="M365 32Q454 154 366 259Q308 155 365 32Z" fill="#100b13"/>
+ <path d="M241 102L478 152 500 70 240 33Z" fill="#190f22" opacity=".4"/>
+ <circle cx="335" cy="177" r="8" fill="white"/>
+ </g></g></g>
+ <path fill="#fff4dc" d="M556 81L683 51 579 88ZM48 68Q323 32 561 163Q316 45 48 68ZM571 233L784 136 737 173ZM0 178L142 186 0 190Z"/>
+ <path fill="#ff143c" d="M568 204L656 186 622 225Z"/>
+ <path fill="#fff4dc" d="M786 62L799 109 858 90 803 126 820 162 776 139 729 178 753 128 701 117 764 107Z"/>
  </g>
- <g transform="translate(649 194) rotate(8)"><path fill="#fc1239" stroke="#0c0910" stroke-width="10" d="M-23-49L17-27 91-82 58-20 157-14 76 14 109 63 29 36-28 85-8 31-92 44-31-7-78-41-17-22Z"/>
- <text fill="#fff8e5" stroke="#0c0910" stroke-width="9" paint-order="stroke" font-family="Anton,sans-serif" font-size="85" font-style="italic" text-anchor="middle" x="22" y="34">${['!!','?!','★'][i]}</text></g></svg>`
+ <use href="#rim" fill="none" stroke="#fff4dc" stroke-width="6"/>
+ <g transform="translate(435 161) rotate(8)" fill="#fff"><g class="spark">${glint}</g></g>
+ </svg>`
 }
