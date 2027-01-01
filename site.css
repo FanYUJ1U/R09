@@ -293,3 +293,44 @@ body[data-room=CITY] #stopInfo b{border-left:6px solid var(--lit)}
 body[data-room=CITY] #rail [aria-pressed=true]{background:var(--lit);color:#100c19;border-color:var(--k)}
 body[data-room=CITY] .screen{background:radial-gradient(#100c1966 1px,transparent 1.6px) 0 0/5px 5px}
 body[data-room=CITY] #room:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 12deg at 66% 46%,#fff5df 0 .32deg,transparent .35deg 6deg,#100c19 6.1deg 6.7deg,transparent 6.8deg 11deg);mask-image:radial-gradient(ellipse at 66% 46%,transparent 44%,black 88%);opacity:var(--rush,0)}
+#collect{position:fixed;right:4%;bottom:4%;display:flex;align-items:center;gap:12px;transform:rotate(-3deg)}
+#collect button,#souvenir :is(a,button){font:bold 15px Arial;color:var(--p);background:var(--k);padding:11px 15px;border:2px solid var(--p);box-shadow:4px 4px var(--k)}
+#collect #punch{display:flex;gap:6px;align-items:center;padding:7px 12px;color:var(--k);background:var(--p);border-color:var(--k)}
+#collect #playSky:hover,#souvenir a{background:var(--lit);color:var(--k)}
+#punch i{display:grid;place-items:center;border-radius:50%;border:1px dashed;width:26px;height:26px;font:700 14px monospace}
+#punch i.inked{background:#e81739;color:#fff6dc;border:1px solid #100c19}
+#punch b{margin-left:4px}
+#pow{position:fixed;top:64%;left:67%;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;text-align:center;white-space:nowrap}
+.trick em{display:block;color:var(--p);font:italic min(8vw,13vh)/1 Anton;-webkit-text-stroke:.1em var(--k);paint-order:stroke;text-shadow:.07em .09em var(--k)}
+.trick strong{display:inline-block;padding:6px 16px;background:var(--lit);font:900 clamp(14px,1.55vw,24px) Arial;color:var(--k);transform:rotate(4deg);box-shadow:5px 5px var(--k)}
+#souvenir{margin:auto;padding:0;width:min(90vw,125vh,950px);border:none;background:transparent;overflow:visible;pointer-events:auto}
+#souvenir::backdrop{background:#0c071ade;backdrop-filter:blur(6px)}
+#souvenir svg{display:block;width:100%;height:auto}
+#souvenir div{display:flex;justify-content:center;gap:18px;margin-top:20px}
+@media(prefers-reduced-motion:no-preference){
+ .trick{animation:punchIn 2.25s both}
+ @keyframes punchIn{0%{scale:.25;opacity:0;rotate:15deg}13%{scale:1.12;opacity:1}21%,82%{scale:1;opacity:1}100%{scale:.88;opacity:0;translate:0 -28px}}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #collect{bottom:2svh;gap:5px;right:3%}
+ #collect button,#collect #punch{font-size:12px;padding:5px 6px;min-height:36px}
+ #punch i{width:18px;height:18px;font-size:11px}
+ #punch b{margin:0}
+ #pow{left:50%;top:42%}.trick em{font-size:14vw}
+}
+@media(max-width:390px){
+ #collect{flex-direction:column;align-items:end}
+ .station small{display:none}
+}
+@media(max-height:730px) and (orientation:portrait){
+ body[data-room=CITY] #close{font-size:12px;padding:6px;left:2%}
+ body[data-room=CITY] .station small{display:none}
+ #collect{flex-direction:row;align-items:center;right:2%;transform:none}
+ #collect #punch{gap:2px}
+ #collect #punch i{display:none}
+ #collect #punch b{margin:0}
+ #collect #punch b:before{content:attr(data-count);margin-right:3px;color:#b81731}
+}
+@media(max-width:350px){
+ #collect button,#collect #punch{font-size:11px;padding:4px}
+}

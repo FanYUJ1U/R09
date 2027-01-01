@@ -170,6 +170,7 @@ mount.onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
 closeBtn.onclick=()=>go(+closeBtn.dataset.dest);
 onhashchange=route;
 onkeydown=e=>{
+ if(document.querySelector("#souvenir[open]"))return;
  if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
  if(e.key==='Escape'){if(page>=0)closeBtn.click();else if(zoom)inspect();return}
  if(e.target.matches('input'))return;
@@ -177,6 +178,7 @@ onkeydown=e=>{
  if(d){if(page===5)ride(d);else if(page===0)turn(d);else if(page===2)document.querySelectorAll('[data-s]')[(skill+d+4)%4].click();else if(page<0||page===3)change(d)}
 };
 window.addEventListener('wheel',e=>{
+ if(document.querySelector("#souvenir[open]"))return;
  if(e.ctrlKey||e.metaKey||!e.deltaY)return;
  if(page===5&&!line.pan){
   e.preventDefault();if(performance.now()-line.last>530){ride(Math.sign(e.deltaY));line.last=performance.now()}

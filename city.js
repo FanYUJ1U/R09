@@ -129,6 +129,7 @@ function drawStreet(dt){
  renderer.clear();renderer.render(lineScene,rideCam)
 }
 function stationInfo(){
+ clearTrick();updatePass();
  const idx=stationIndex(line.to),[name,cn]=cases[idx];
  $('#stopInfo').innerHTML='<b>R09　/　'+districts[idx][6]+'　 ★　 0'+(idx+1)+'</b><h2>'+name+'</h2><h3>'+cn+'</h3>';
  document.querySelectorAll('[data-stop]').forEach((el,i)=>el.setAttribute('aria-pressed',i===idx));
@@ -170,14 +171,14 @@ function enterStation(){
 function nightLine(){
  buildStreet();line.to=project;line.at=project-(reduce||!renderer?0:.57);line.pan=null;line.v=line.lean=line.lookX=line.lookY=0;glide();tintCity();line.tint=line.at;
  mount.innerHTML='<button id="sign"></button><div class="station"><div id="stopInfo" aria-live="polite"></div><button class="action" id="visit">进入作品　↗</button><div id="rail">'+cases.map(([name],i)=>'<button data-stop="'+i+'">'+name+'</button>').join('')+'</div><small>左右拖动街景　/　滚轮换站</small></div>';
- stationInfo();
+ setupPass();stationInfo();
  const sign=$('#sign');
  $('#visit').onclick=enterStation;
  document.querySelectorAll('[data-stop]').forEach((b,i)=>b.onclick=()=>ride((i-stationIndex(line.to)+4)%3-1));
  sign.onclick=e=>{if(!e.detail)enterStation()};
  sign.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
-  sign.setPointerCapture(e.pointerId);line.v=0;
+  sign.setPointerCapture(e.pointerId);line.v=0;line.picked=pickSky(e);
   line.pan={x:e.clientX,y:e.clientY,start:line.at,target:line.at,id:e.pointerId,
    width:Math.min(innerWidth*.82,Math.max(480,innerHeight*.93),900),
    time:e.timeStamp,last:e.clientX,velocity:0,moved:false}
@@ -201,18 +202,19 @@ function nightLine(){
    if(target!==line.to){line.to=target;line.hover=0;hit(290+stationIndex(target)*130);stationInfo()}
    glide(13)
   }else if(Math.hypot(dx,p.y-e.clientY)<8){
+   if(line.picked){playTrick();return}
    if(!renderer){enterStation();return}
    ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),rideCam);
    if(Math.abs(line.to-line.at)<.35&&ray.intersectObject(line.stations[stationIndex(line.to)].userData.sheet,false).length)enterStation()
   }
  };
  sign.onpointercancel=sign.onlostpointercapture=()=>{if(line.pan){line.pan=null;glide()}};
- sign.onpointerleave=()=>line.hover=0;
+ sign.onpointerleave=()=>{line.hover=0;line.hot=null};
  sign.addEventListener('pointermove',e=>{
   if(!renderer||line.pan||reduce)return;
   ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),rideCam);
   line.hover=Math.abs(line.to-line.at)<.35&&ray.intersectObject(line.stations[stationIndex(line.to)].userData.sheet,false).length;
-  sign.style.cursor=line.hover?'pointer':'grab'
+  const prop=pickSky(e);line.hot=prop;sign.style.cursor=prop||line.hover?'pointer':'grab'
  })
 }
 // Palette follows the continuous track coordinate, including a reversed drag.
@@ -275,5 +277,7 @@ function flyBy(center){
   obj.position.set(center+u,h+Math.sin(time+j)*.21+sweep*Math.cos(j*3.5),-.4+j*.19+sweep*3.8);
   obj.rotation.set(Math.sin(time+j)*.28,gap*5+j*.16+Math.sin(time*.72+j)*.29,side*.38+gap*3+(i===2?time*.5:Math.cos(time+j)*.24));
   obj.scale.setScalar(scale*(mobile&&j>=4?sweep:1)*((mobile?.37:.52)+.23*(j%3)+sweep*.69))
+  if(line.hot===obj&&!line.pan)obj.scale.multiplyScalar(1.24);
+  if(line.trick===i)perform(obj,i,j,center,time-line.started)
  }
 }
