@@ -284,3 +284,12 @@ body[data-room=CITY] .contact:hover{background:var(--k);color:var(--p)}
  body[data-room=CITY] .contact{padding:3px 5px}
  .station small{right:auto;left:0}
 }
+body[data-room=CITY]{background:var(--night)}
+body[data-room=CITY] .sun{background:var(--moon);box-shadow:none}
+body[data-room=CITY] .sun:before,body[data-room=CITY] .sun:after{content:"";position:absolute;inset:-3%;border:2px solid var(--moon);border-radius:50%}
+body[data-room=CITY] .sun:after{inset:-8%;border:2px dashed var(--moon);transform:rotate(var(--spin)) scaleY(var(--orbit))}
+body[data-room=CITY] #logo{filter:drop-shadow(2px 2px 0 var(--p))}
+body[data-room=CITY] #stopInfo b{border-left:6px solid var(--lit)}
+body[data-room=CITY] #rail [aria-pressed=true]{background:var(--lit);color:#100c19;border-color:var(--k)}
+body[data-room=CITY] .screen{background:radial-gradient(#100c1966 1px,transparent 1.6px) 0 0/5px 5px}
+body[data-room=CITY] #room:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 12deg at 66% 46%,#fff5df 0 .32deg,transparent .35deg 6deg,#100c19 6.1deg 6.7deg,transparent 6.8deg 11deg);mask-image:radial-gradient(ellipse at 66% 46%,transparent 44%,black 88%);opacity:var(--rush,0)}
