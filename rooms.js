@@ -139,6 +139,7 @@ function contact(){
 }
 function route(){
  const i=titles.indexOf(location.hash.slice(1).toUpperCase());
+ if(express.open)express.close();
  if(page===i)return;
  const previous=page;line.pan=null;line.hover=0;
  closeBtn.textContent=i===0&&previous===5?'←　返回夜行线':'←　返回首页';
@@ -157,9 +158,7 @@ function route(){
  if(i===0&&renderer){lens.updateProjectionMatrix();gallery.updateMatrixWorld()}
  readSpeed();hit(i<0?180:530);
  if(!reduce){
-  const flash=$('#flash');flash.getAnimations().forEach(a=>a.cancel());
-  const wipes=['translateX(150%) skew(-24deg)','rotate(-28deg) translateY(-180%)','translateY(130%)','scaleY(0)','translate(-150%,40%) rotate(-15deg)','translate(150%,20%) skew(-24deg)'];
-  flash.animate([{transform:'none',opacity:.88}, {opacity:0,transform:i===-1?'translateX(-150%) skew(19deg)':wipes[i]}],{duration:480,easing:'cubic-bezier(.68,.01,.12,1)'});
+  pageShow(i);
   if(i<0)$('main').animate([{opacity:0,translate:'-20% 8%'},{}],{duration:610,easing:'ease-out'})
  }
  if(previous!==-1||i!==-1)(i<0?$('#logo'):closeBtn).focus({preventScroll:true})
@@ -170,7 +169,7 @@ mount.onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
 closeBtn.onclick=()=>go(+closeBtn.dataset.dest);
 onhashchange=route;
 onkeydown=e=>{
- if(document.querySelector("#souvenir[open]"))return;
+ if(express.open||document.querySelector("#souvenir[open]"))return;
  if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
  if(e.key==='Escape'){if(page>=0)closeBtn.click();else if(zoom)inspect();return}
  if(e.target.matches('input'))return;
@@ -178,7 +177,7 @@ onkeydown=e=>{
  if(d){if(page===5)ride(d);else if(page===0)turn(d);else if(page===2)document.querySelectorAll('[data-s]')[(skill+d+4)%4].click();else if(page<0||page===3)change(d)}
 };
 window.addEventListener('wheel',e=>{
- if(document.querySelector("#souvenir[open]"))return;
+ if(express.open||document.querySelector("#souvenir[open]"))return;
  if(e.ctrlKey||e.metaKey||!e.deltaY)return;
  if(page===5&&!line.pan){
   e.preventDefault();if(performance.now()-line.last>530){ride(Math.sign(e.deltaY));line.last=performance.now()}

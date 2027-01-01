@@ -152,7 +152,7 @@ function ride(d){
  line.pan=null;line.hover=0;line.to=Math.round(line.to)+d;
  if(Math.abs(line.to-line.at)>1.65)line.to-=3*Math.sign(line.to-line.at);
  glide();
- hit(290+stationIndex(line.to)*130);stationInfo()
+ hit(290+stationIndex(line.to)*130);stationInfo();if(d)cameo()
 }
 function trackPan(p,e){
  const dx=p.x-e.clientX,elapsed=e.timeStamp-p.time;
@@ -199,7 +199,7 @@ function nightLine(){
    const travel=projected-base;
    const target=base+(Math.abs(p.target-base)>.05&&Math.abs(travel)>.31?Math.sign(travel):0);
    line.v=reduce?0:Math.max(-4,Math.min(4,p.velocity));
-   if(target!==line.to){line.to=target;line.hover=0;hit(290+stationIndex(target)*130);stationInfo()}
+   if(target!==line.to){line.to=target;line.hover=0;hit(290+stationIndex(target)*130);stationInfo();cameo()}
    glide(13)
   }else if(Math.hypot(dx,p.y-e.clientY)<8){
    if(line.picked){playTrick();return}

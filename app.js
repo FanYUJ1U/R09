@@ -169,6 +169,7 @@ onresize=resize;resize();
 function tick(t){
  requestAnimationFrame(tick);
  let dt=Math.min(50,t-prevTime);prevTime=t;
+ if(express.open)return;
  if(page===5){drawStreet(dt);return}
  if(page>0&&page!==3)return;
  let ease=reduce?1:1-Math.exp(-dt/85),q=reduce?0:Math.sin(t*.002);
@@ -257,7 +258,7 @@ canvas.onpointerdown=e=>{
  velocity=0;if(arm)readSpeed();hit(140)
 }
 window.addEventListener('pointermove',e=>{
- if(!e.isPrimary||page>0&&page!==3)return;
+ if(express.open||!e.isPrimary||page>0&&page!==3)return;
  if(!drag&&e.pointerType==="mouse"&&e.target===canvas)canvas.style.cursor=isArm(e)?"ew-resize":"grab";
  if(!reduce&&!zoom&&!drag?.arm&&e.pointerType==='mouse'){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5}
  if(drag?.id!==e.pointerId)return;

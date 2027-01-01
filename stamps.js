@@ -47,6 +47,7 @@ function playTrick(){
  const box=$('#pow');
  box.innerHTML='<div class="trick t'+i+'"><em>'+tag+'</em><strong>'+label+'</strong></div>';
  if(!reduce){
+  if(before!==7&&pass.mask===7)cameo(true);
   mount.insertAdjacentHTML('beforeend',conductor(i));
   const stamp=$('#punch i:nth-child('+(i+1)+')');
   stamp.animate([{transform:'scale(2.6) rotate(-32deg)'},{transform:'scale(.83)'},{transform:'none'}],{duration:420});
