@@ -205,8 +205,10 @@ function tick(t){
  travel+=((page===0?1:0)-travel)*(reduce?1:1-Math.exp(-dt/210));
  if(renderer){
   street.position.set(cityX,(mobile?1.45:.54)-travel*1.8,9.8-travel*3.1);street.lookAt(cityX*.79,(mobile?1.5:.02)+y*.32-travel*2.3,0);
-  lightCity(t);renderer.clear();renderer.render(town,street);renderer.clearDepth();if(page===0)displayPosters(t,dt);else renderer.render(scene,cam)
- }else if(page!==0)drawFlat();else canvas.getContext("2d")?.clearRect(0,0,canvas.width,canvas.height)
+  renderer.clear();
+  if(page===0)displayPosters(t,dt);
+  else{lightCity(t);renderer.render(town,street);renderer.clearDepth();renderer.render(scene,cam)}
+ }else if(page!==0)drawFlat();else drawFlatHall()
 }
 function hit(freq=300){
  if(!sfx)return;

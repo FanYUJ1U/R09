@@ -46,16 +46,79 @@ function printPosters(){
  })
 }
 printPosters();document.fonts.ready.then(printPosters);
+// Draw the auditorium once per viewport. The three moving screens stay raycastable.
+let hallSize='';
+function auditorium(width,height,span){
+ const key=width+'x'+height;
+ if(hallSize===key)return;
+ hallSize=key;
+ const c=document.createElement('canvas'),g=c.getContext('2d');
+ const ratio=Math.min(devicePixelRatio,1.6,2400/Math.max(width,height));
+ c.width=Math.round(width*ratio);c.height=Math.round(height*ratio);
+ g.scale(c.width/width,c.height/height);
+ g.fillStyle='#100c18';g.fillRect(0,0,width,height);
+ g.translate(width*(mobile?.5:.66),height*(mobile?.302:.475));
+ g.scale(span,span);
+ const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+ const path=(color,...p)=>{
+  g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+  g.closePath();g.fillStyle=color;g.fill()
+ };
+ const glow=g.createRadialGradient(0,.1,0,0,0,1.7);
+ glow.addColorStop(0,'#dd254a');glow.addColorStop(.63,'#48102b');glow.addColorStop(1,'#150e20');
+ rect(-5,-5,10,5.46,glow);
+ for(let i=-50;i<50;i++){
+  const x=i*.112;
+  path('#08081770',x,-3,x+.065,-3,x+.043,.46,x,.46);
+  rect(x,-3,.004,3.46,'#ff285331');
+ }
+ for(const sign of [-1,1]){
+  g.save();g.scale(sign,1);
+  path('#ffd6b32a',.53,-.98,.57,-.98,-.34,.59,-.99,.59);
+  path('#ffe8cd16',.54,-.98,.57,-.98,-.2,.59,-.41,.59);
+  for(let i=0;i<7;i++)rect(1.02+i*.045,-.38,.011,.73,'#ff3357');
+  g.restore()
+ }
+ rect(-5,.435,10,.014,'#ff284b');
+ rect(-5,.451,10,.005,'#ffb79f');
+ const floor=g.createLinearGradient(0,.46,0,1);
+ floor.addColorStop(0,'#7d1439');floor.addColorStop(.5,'#261026');floor.addColorStop(1,'#090919');
+ rect(-5,.46,10,4,floor);
+ for(let i=-25;i<=25;i++)path('#ff507d63',i*.14,.46,i*.14+.006,.46,i*.55+.011,1.35,i*.55,1.35);
+ for(let y=.48;y<1.4;y+=(y-.42)*.56)rect(-5,y,10,.004,'#ff507d73');
+ for(let row=0;row<3;row++){
+  const pitch=.205+row*.053;
+  for(let i=-18;i<=18;i++){
+   const x=(i+row%2*.5)*pitch,y=.7+row*.121-Math.min(.085,x*x*.044);
+   g.beginPath();g.roundRect(x-pitch*.47,y,pitch*.94,.45,.048);
+   g.fillStyle=['#50152d','#2d1025','#0c0b16'][row];g.fill();
+   g.strokeStyle='#0a0914';g.lineWidth=.012;g.stroke();
+   rect(x-pitch*.28,y+.009,pitch*.56,.006,'#ff42679e')
+  }
+ }
+ gallery.background?.dispose();
+ gallery.background=new T.CanvasTexture(c);
+ gallery.background.colorSpace=T.SRGBColorSpace;
+}
 function displayPosters(t,dt){
  const width=innerWidth,height=innerHeight;
- const span=Math.min(width*(mobile?.56:.317),height*(mobile?.322:.515));
+ const span=Math.min(width*(mobile?.535:.292),height*(mobile?.30:.485));
+ auditorium(width,height,span);
  lens.aspect=width/height;lens.fov=2*Math.atan(height*3.05/(14*span))*180/Math.PI;
- lens.setViewOffset(width,height,(mobile?0:-.16)*width,(mobile?.183:.012)*height,width,height);
+ lens.setViewOffset(width,height,(mobile?0:-.16)*width,(mobile?.198:.025)*height,width,height);
  position+=(goal-position)*(reduce||swipe?1:1-Math.exp(-dt/134));
  boards.forEach((b,i)=>{
   const a=(i-position)*tau/3,depth=1-Math.cos(a);
-  b.position.set(2.78*Math.sin(a),depth*.11-(1-travel)*3,-depth*1.38+(1-travel)*1.8);
-  b.rotation.set(-.06+y*.13,-Math.sin(a)*.94+x*.28,-.083+Math.sin(a)*.17);
+  const side=Math.sin(a),focus=Math.max(0,1-depth);
+  const enter=1-travel;
+  b.position.set(3.26*side,depth*.045-enter*1.25,-depth*1.32-enter*2.5);
+  b.rotation.set(-.025+(reduce?0:y*.065),-side*.76+(reduce?0:x*.14),-.025*focus+side*.035);
+  b.material[4].color.setScalar(.29+.71*focus);
+  if(!b.children.length){
+   const frame=mesh(b,new T.BoxGeometry(3.14,3.14,.08),basic('#ff3858'),0,0,-.04);
+   mesh(frame,new T.BoxGeometry(3.21,3.21,.11),basic(k),0,0,-.10)
+  }
+  b.children[0].material.color.set(focus>.65?'#fff1cd':'#ff3858');
  });
  renderer.render(gallery,lens)
 }
@@ -78,8 +141,9 @@ function info(){
  rememberWork();
  const [name,cn,desc,,,url,type]=cases[project];
  $('#info').innerHTML='<div class="eyebrow">0'+(project+1)+'　/　03　 •　'+type+'</div><h2>'+name+'</h2><h3>'+cn+'</h3><p>'+desc+'</p>'+(url?'<a class="action" href="https://fanyuj1u.github.io/'+url+'/" target="_blank" rel="noopener">打开网站 ↗</a>':'<button class="action" data-go="3">进入实验室 ↗</button>');
+ $('#marquee b').textContent='0'+(project+1);
  $('#poster').setAttribute('aria-label','打开 '+name);
- if(!renderer)$('#poster').style.background='center / contain no-repeat url('+boards[project].material[4].map.image.toDataURL()+')';
+ if(!renderer)$('#poster').style.backgroundImage='url('+boards[project].material[4].map.image.toDataURL()+')';
  mount.querySelectorAll('[data-track]').forEach((button,i)=>button.setAttribute('aria-pressed',i===project));
  if(!reduce)$('#info').animate([{opacity:0,transform:'translateX(var(--arrival,-28px))'},{}],{duration:370,easing:'ease-out'})
 }
@@ -90,6 +154,10 @@ function turn(d){
 }
 function works(){
  mount.innerHTML='<div class="work-copy"><div id="info" aria-live="polite"></div><div class="arrows"><button id="back" aria-label="上个作品">←</button><button id="forward" aria-label="下个作品">→</button><button class="toCity" data-go="5">夜行线 ↗</button></div></div><button id="poster"></button>';
+ const sign=document.createElement('div');
+ sign.id='marquee';sign.setAttribute('aria-hidden','true');
+ sign.innerHTML='B1　★　地下放映厅　 /　 REEL <b></b>';
+ mount.append(sign);
  const tracks=document.createElement('div');
  tracks.id='tracks';tracks.setAttribute('role','group');tracks.setAttribute('aria-label','选择作品');
  cases.forEach(([name],i)=>{
@@ -239,3 +307,10 @@ window.addEventListener('wheel',e=>{
 },{passive:false});
 let wheelTimer;
 meter.hidden=true;route();requestAnimationFrame(tick);
+
+function drawFlatHall(){
+ if(canvas.width!==innerWidth||canvas.height!==innerHeight){canvas.width=innerWidth;canvas.height=innerHeight}
+ const span=Math.min(innerWidth*(mobile?.535:.292),innerHeight*(mobile?.30:.485));
+ auditorium(innerWidth,innerHeight,span);
+ canvas.getContext('2d').drawImage(gallery.background.image,0,0,canvas.width,canvas.height)
+}

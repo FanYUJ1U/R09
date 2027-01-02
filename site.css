@@ -501,3 +501,14 @@ body[data-room=PROFILE] #room:before{content:"";position:fixed;inset:0;pointer-e
  #inner .bio h3{font-size:18px}
  body.alt #inner .bio h2{margin-top:15px}
 }
+/* B1 screening room */
+#marquee{position:fixed;left:66%;top:17%;transform:translate(-50%,-50%) rotate(-2deg);background:#100c18;color:#fff5df;white-space:nowrap;font:bold clamp(12px,1vw,20px) monospace;padding:.38em 1.2em;border-block:2px dotted #ffca67;pointer-events:none}
+#marquee b{color:#ffcc59}
+body[data-room=WORKS] .contact{color:var(--p)}
+@media(max-aspect-ratio:1/1){
+ body[data-room=WORKS] #logo{color:var(--r)}
+ #marquee{left:50%;top:11%;font-size:11px}
+}
+@media(max-height:650px){#marquee{display:none}}
+#poster{background-position:45% 48%;background-size:min(29vw,48vh) auto;background-repeat:no-repeat}
+@media(max-aspect-ratio:1/1){#poster{background-position:center;background-size:min(53vw,30svh) auto}}
