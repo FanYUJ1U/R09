@@ -186,7 +186,7 @@ function tick(t){
  rig.rotation.y+=(yaw+x*(page===3?.12:.43)-rig.rotation.y)*ease;rig.rotation.x+=(pitch+y*.47-rig.rotation.x)*ease;
  key.position.x=-3+x*6;key.intensity=lightLevel*2.6;
  if(!drag?.face)speed*=Math.exp(-dt/480);
- if(!drag?.face)spin+=dt*((running&&!reduce?-.00033*rpm/33:0)+speed);
+ if(!drag?.face)spin+=dt*((running?-.00033*rpm/33:0)+speed);
  flip+=(flipTarget-flip)*(reduce?1:1-Math.exp(-dt/133));
  disc.rotation.set(0,flip,spin,'YXZ');
  disc.position.z=.16+Math.abs(Math.sin(flip))*2+burst*.65;

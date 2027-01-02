@@ -50,7 +50,7 @@ function displayPosters(t,dt){
  const width=innerWidth,height=innerHeight;
  const span=Math.min(width*(mobile?.56:.317),height*(mobile?.322:.515));
  lens.aspect=width/height;lens.fov=2*Math.atan(height*3.05/(14*span))*180/Math.PI;
- lens.setViewOffset(width,height,(mobile?0:-.16)*width,(mobile?.162:.012)*height,width,height);
+ lens.setViewOffset(width,height,(mobile?0:-.16)*width,(mobile?.183:.012)*height,width,height);
  position+=(goal-position)*(reduce||swipe?1:1-Math.exp(-dt/134));
  boards.forEach((b,i)=>{
   const a=(i-position)*tau/3,depth=1-Math.cos(a);
@@ -68,7 +68,14 @@ const skills=[
 const mount=$('#inner'),closeBtn=$('#close');
 const go=i=>{location.hash=i<0?'home':titles[i].toLowerCase()};
 const tag=n=>'<div class="eyebrow">★　R09　/　0'+(n+1)+'　—　'+titles[n]+'</div>';
+// Replace the current entry so flipping posters never fills browser history.
+function rememberWork(){
+ const hash='#works/'+cases[project][0].toLowerCase();
+ if(location.hash!==hash)history.replaceState({...history.state,fromLine:closeBtn.dataset.dest==='5'},'',hash);
+ document.title=cases[project][0]+' — WORKS / 凡羽九'
+}
 function info(){
+ rememberWork();
  const [name,cn,desc,,,url,type]=cases[project];
  $('#info').innerHTML='<div class="eyebrow">0'+(project+1)+'　/　03　 •　'+type+'</div><h2>'+name+'</h2><h3>'+cn+'</h3><p>'+desc+'</p>'+(url?'<a class="action" href="https://fanyuj1u.github.io/'+url+'/" target="_blank" rel="noopener">打开网站 ↗</a>':'<button class="action" data-go="3">进入实验室 ↗</button>');
  $('#poster').setAttribute('aria-label','打开 '+name);
@@ -132,18 +139,25 @@ function syncLab(){
  document.querySelectorAll('[data-model]').forEach((b,j)=>b.setAttribute('aria-pressed',j===model))
 }
 function contact(){
- mount.innerHTML='<div class="ticket">'+tag(4)+'<h2>LET’S TALK</h2><a class="email" href="mailto:lifanyujiu@gmail.com">lifanyujiu@gmail.com</a><p>品牌设计　 /　 电商视觉　 /　 交互合作</p><button class="action" id="copy">复制邮箱</button>　<a class="action" href="https://github.com/FanYUJ1U" target="_blank" rel="noopener">GITHUB ↗</a><div class="stub">ADMIT ONE　★　09</div></div>';
+ mount.innerHTML='<div class="ticket">'+tag(4)+'<h2>LET’S TALK</h2><a class="email" href="mailto:lifanyujiu@gmail.com">lifanyujiu@gmail.com</a><p><span>品牌设计</span><span>电商视觉</span><span>交互合作</span></p><button class="action" id="copy">复制邮箱</button>　<a class="action" href="https://github.com/FanYUJ1U" target="_blank" rel="noopener">GITHUB ↗</a><div class="stub">ADMIT ONE　★　09</div></div>';
  $('#copy').onclick=async e=>{
   const b=e.currentTarget;try{await navigator.clipboard.writeText($('.email').textContent);b.textContent='已复制 ✓'}catch{const r=document.createRange();r.selectNodeContents($('.email'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='已选中，请复制'}
  }
 }
 function route(){
- const i=titles.indexOf(location.hash.slice(1).toUpperCase());
+ const [section,slug]=location.hash.slice(1).toUpperCase().split('/');
+ const i=titles.indexOf(section);
+ if(i===0&&slug){
+  const selected=cases.findIndex(([name])=>name===slug);
+  project=selected<0?0:selected;
+  if(page===0){goal=position=project;swipe=null;info();return}
+ }
  if(express.open)express.close();
  if(page===i)return;
  const previous=page;line.pan=null;line.hover=0;
- closeBtn.textContent=i===0&&previous===5?'←　返回夜行线':'←　返回首页';
- closeBtn.dataset.dest=i===0&&previous===5?'5':'-1';release();velocity=0;orbit=0;swipe=null;goal=project;position=project;
+ const fromLine=i===0&&(previous===5||history.state?.fromLine===true);
+ closeBtn.textContent=fromLine?'←　返回夜行线':'←　返回首页';
+ closeBtn.dataset.dest=fromLine?'5':'-1';release();velocity=0;orbit=0;swipe=null;goal=project;position=project;
  if(zoom)inspect();
  x=y=0;page=i;
  document.body.dataset.room=titles[i]||'HOME';
