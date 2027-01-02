@@ -113,9 +113,7 @@ body[data-room=PROFILE] #room{background:linear-gradient(112deg,var(--r) 55%,var
 body[data-room=PROFILE] .contact{color:var(--p)}
 .bio,.cap{width:45%;animation:pull .7s both}
 .bio h2{font-size:clamp(42px,6.8vw,120px)!important;font-weight:900!important;color:var(--p);text-shadow:5px 6px var(--k)}
-#idcard{position:relative;background:var(--p);color:var(--k);padding:2vw;box-shadow:10px 12px var(--r);transform:rotate(8deg);font:700 clamp(11px,1.1vw,20px) monospace;letter-spacing:.1em;animation:flipin .8s both;width:min(32vw,53vh)}
-#idcard strong{font:400 min(24vw,37vh)/1.15 Anton;display:block;letter-spacing:-.08em}
-#idcard b{position:absolute;top:39%;right:4%;background:var(--r);color:var(--p);transform:rotate(-14deg);padding:5px 14px;font:4vw Anton}
+#idcard{position:relative;background:var(--p);color:var(--k)}
 .barcode{height:5vh;background:repeating-linear-gradient(90deg,var(--k) 0 2px,transparent 2px 5px,var(--k) 5px 11px,transparent 11px 13px,var(--k) 13px 14px,transparent 14px 17px);margin:12px 0}
 body[data-room=SKILLS] #room{background:linear-gradient(78deg,var(--p) 45%,var(--r) 45%)}
 body[data-room=SKILLS] #logo span{color:var(--r)}
@@ -156,9 +154,6 @@ body[data-room=CONTACT] #room{background:repeating-radial-gradient(circle at 85%
  .arrows small{display:none}
  body[data-room=PROFILE] #room{background:linear-gradient(170deg,var(--r) 58%,var(--k) 58%)}
  body[data-room=PROFILE] .contact{color:var(--k)}
- #idcard{width:min(64vw,32vh);padding:16px;transform:rotate(5deg)}
- #idcard strong{font-size:min(25vw,13vh)}
- #idcard b{font-size:8vw}.barcode{height:2.4vh}
  body[data-room=SKILLS] #room{background:linear-gradient(173deg,var(--p) 48%,var(--r) 48%)}
  #stack{width:96%}#stack button{font-size:min(9vw,5vh);padding:1.4vh 4%}
  #detail b{font-size:18px}
@@ -442,8 +437,6 @@ body[data-room=CITY] #rail button:hover{transform:rotate(-8deg) translateY(-6px)
  body[data-room=PROFILE] #inner,body[data-room=SKILLS] #inner{gap:12px;padding-block:12svh 11svh}
  #inner :is(.bio,#detail) p{font-size:14px;line-height:1.5;margin:7px 0 10px}
  #inner :is(.bio,.cap) h2{margin:6px 0}
- #idcard{padding:12px}
- #idcard strong{font-size:10svh}
  .barcode{margin:6px 0}
  #stack button{padding:1svh 4%}
 }
@@ -463,4 +456,48 @@ body[data-room=CITY] #rail button:hover{transform:rotate(-8deg) translateY(-6px)
  .arrows button{min-width:42px}
  body[data-room=WORKS] #close{bottom:5px;padding:4px 10px}
  body:is([data-room=PROFILE],[data-room=CONTACT]) #inner{padding-block:54px 42px}
+}
+/* Night line pass */
+body[data-room=PROFILE] #room:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#08070a66 1px,transparent 1.5px) 0 0/5px 5px;mask-image:linear-gradient(125deg,#000,transparent 27%,transparent 53%,#000)}
+#idcard{animation:none;container-type:inline-size;width:min(34vw,51svh);aspect-ratio:4/5;padding:0;transform:rotate(6deg);box-shadow:0 0 0 4px var(--k),10px 12px var(--r);letter-spacing:0;flex:none;text-align:left}
+#idcard:hover{transform:perspective(1100px) rotateY(-9deg) rotate(3deg);color:var(--k)}
+#idcard:focus-visible,#tracks button:focus-visible{outline:3px solid #ffce55;outline-offset:5px}
+.passTop,.passFoot{position:absolute;inset:0 5% auto;height:13%;display:flex;align-items:center;justify-content:space-between;font:900 5cqw monospace;letter-spacing:.06em}
+.passTop i{font:8cqw Arial;color:var(--r)}
+.passArt{position:absolute;inset:13% 5% 32%;background:radial-gradient(#0a081956 .35cqw,transparent .39cqw) 0 0/1.6cqw 1.6cqw,var(--r);overflow:hidden;border:1cqw solid var(--k)}
+.passArt .inkCat{position:absolute;width:92%;left:4%;top:1%}
+#idcard .inkCat .cap{width:auto;animation:none}
+#idcard:hover .paw{transform:rotate(-11deg);transition:transform .28s}
+#idcard b{position:absolute;color:var(--p);font:8cqw/1 Anton;top:61%;right:-4%;border:1cqw solid var(--p);background:var(--k);padding:2cqw 4cqw;transform:rotate(-12deg)}
+.passName{position:absolute;left:5%;bottom:13%;font:20cqw/1 Anton;letter-spacing:.025em}
+.passFoot{top:auto;bottom:0;border-top:.5cqw dashed;font:8cqw Anton}
+#idcard .barcode{height:52%;width:85%;margin:0}
+.pressDisc{position:absolute;width:82%;aspect-ratio:1;left:9%;top:-3%;border-radius:50%;background:conic-gradient(from 25deg,transparent 0deg,#fff2 27deg,transparent 48deg 180deg,#fff2 207deg,transparent 228deg),repeating-radial-gradient(#252130 0 1px,#100d15 1px 3px);display:grid;place-items:center;box-shadow:0 0 0 1cqw var(--p)}
+.pressDisc em{display:grid;place-items:center;width:38%;aspect-ratio:1;background:var(--p);font:14cqw Anton;border-radius:50%;border:2cqw solid var(--r)}
+#idcard:hover .pressDisc{rotate:24deg;transition:rotate .5s}
+.bio .eyebrow,#info .eyebrow{display:inline-block;background:var(--k);color:var(--p);padding:.38em .68em;transform:rotate(-2deg)}
+.bio h3,#info h3{display:table;background:var(--p);padding:.08em .4em;transform:rotate(-2deg)}
+#tracks{position:fixed;left:66%;bottom:5%;display:flex;gap:6px;transform:translateX(-50%) rotate(-3deg)}
+#tracks button{background:var(--k);color:var(--p);font:clamp(16px,1.5vw,28px) Anton;min-width:4em;padding:.35em .75em;border:2px solid var(--p)}
+#tracks button[aria-pressed=true]{color:var(--k);background:#ffcf57;border-color:var(--k);box-shadow:3px 3px var(--p);transform:translateY(-5px) rotate(-5deg)}
+@media(max-aspect-ratio:1/1){
+ #idcard{width:min(63vw,31svh)}
+ body[data-room=PROFILE] #inner{gap:3svh}
+ #tracks{left:auto;right:4%;bottom:calc(9px + env(safe-area-inset-bottom));transform:none;gap:4px;z-index:3}
+ #tracks button{min-width:0;padding:0 2vw;height:34px;font:clamp(14px,4vw,20px) Anton;border-width:1px}
+ #tracks button[aria-pressed=true]{transform:rotate(-4deg)}
+}
+@media(max-height:680px){
+ #info .eyebrow,.bio .eyebrow{padding:.15em .45em}
+ #info h3,.bio h3{padding-block:0}
+}
+@media(orientation:landscape) and (max-height:620px){
+ #tracks{bottom:2%}
+ #tracks button{font-size:14px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:680px){
+ #idcard{width:25svh}
+ body[data-room=PROFILE] #inner{gap:2svh}
+ #inner .bio h3{font-size:18px}
+ body.alt #inner .bio h2{margin-top:15px}
 }

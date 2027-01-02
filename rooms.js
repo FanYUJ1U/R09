@@ -80,13 +80,24 @@ function info(){
  $('#info').innerHTML='<div class="eyebrow">0'+(project+1)+'　/　03　 •　'+type+'</div><h2>'+name+'</h2><h3>'+cn+'</h3><p>'+desc+'</p>'+(url?'<a class="action" href="https://fanyuj1u.github.io/'+url+'/" target="_blank" rel="noopener">打开网站 ↗</a>':'<button class="action" data-go="3">进入实验室 ↗</button>');
  $('#poster').setAttribute('aria-label','打开 '+name);
  if(!renderer)$('#poster').style.background='center / contain no-repeat url('+boards[project].material[4].map.image.toDataURL()+')';
- if(!reduce)$('#info').animate([{opacity:0,transform:'translateX(-28px)'},{}],{duration:370,easing:'ease-out'})
+ mount.querySelectorAll('[data-track]').forEach((button,i)=>button.setAttribute('aria-pressed',i===project));
+ if(!reduce)$('#info').animate([{opacity:0,transform:'translateX(var(--arrival,-28px))'},{}],{duration:370,easing:'ease-out'})
 }
 function turn(d){
+ if(swipe){goal=swipe.start;swipe=null}
+ mount.style.setProperty('--arrival',d>0?'28px':'-28px');
  goal=Math.round(goal)+d;project=(goal%3+3)%3;hit(430);info()
 }
 function works(){
  mount.innerHTML='<div class="work-copy"><div id="info" aria-live="polite"></div><div class="arrows"><button id="back" aria-label="上个作品">←</button><button id="forward" aria-label="下个作品">→</button><button class="toCity" data-go="5">夜行线 ↗</button></div></div><button id="poster"></button>';
+ const tracks=document.createElement('div');
+ tracks.id='tracks';tracks.setAttribute('role','group');tracks.setAttribute('aria-label','选择作品');
+ cases.forEach(([name],i)=>{
+  const b=document.createElement('button');b.dataset.track=i;b.textContent=name;
+  b.onclick=()=>{if(project!==i)turn((i-project+3)%3===1?1:-1)};
+  tracks.append(b)
+ });
+ mount.append(tracks);
  info();$('#back').onclick=()=>turn(-1);$('#forward').onclick=()=>turn(1);
  const posterBtn=$('#poster');
  posterBtn.onpointerdown=e=>{
@@ -113,8 +124,32 @@ function works(){
  posterBtn.onpointercancel=()=>{if(swipe)goal=swipe.start;swipe=null};
 }
 function profile(){
- mount.innerHTML='<div class="bio">'+tag(1)+'<h2>'+(alt?'FANYUJIU':'李昊哲')+'</h2><h3>'+(alt?'凡羽九　/　交互实验者':'凡羽九　/　视觉设计师')+'</h3><p>'+(alt?'我喜欢让画面回应人的动作。在《浮世行记》，音乐的第 34 秒带来夜色。在 R09，指尖能让黑胶倒转。':'数字媒体艺术专业。我的设计从屏幕走到现场，做过品牌规范、电商详情页，也做能让人走进去、玩起来的节日陈列。')+'</p><button id="flip" class="action">翻到 SIDE '+(alt?'A':'B')+' ↻</button></div><div id="idcard"><div>FANYUJIU　★　DESIGNER</div><strong>09</strong><b>SIDE '+(alt?'B':'A')+'</b><div class="barcode"></div>ARCHIVE　/　FAN YU JIU</div>';
- $('#flip').onclick=()=>{side();profile();$('#flip').focus({preventScroll:true})}
+ mount.innerHTML='<div class="bio">'+tag(1)+'<h2>'+(alt?'FANYUJIU':'李昊哲')+'</h2><h3>'+(alt?'凡羽九　/　交互实验者':'凡羽九　/　视觉设计师')+'</h3><p>'+(alt?'我喜欢让画面回应人的动作。在《浮世行记》，音乐的第 34 秒带来夜色。在 R09，指尖能让黑胶倒转。':'数字媒体艺术专业。我的设计从屏幕走到现场，做过品牌规范、电商详情页，也做能让人走进去、玩起来的节日陈列。')+'</p><button id="flip" class="action">翻到 SIDE '+(alt?'A':'B')+' ↻</button></div><button id="idcard"></button>';
+ const card=$('#idcard'),flip=$('#flip');
+ function printPass(){
+  const face=alt?'B':'A';
+  card.setAttribute('aria-label','当前为 SIDE '+face+'，'+flip.textContent);
+  card.innerHTML=`<span class="passTop">R09　/　NIGHT LINE <i>★</i></span>
+   <span class="passArt current">${alt?'<span class="pressDisc"><em>09</em></span>':kitty}</span>
+   <b>SIDE ${face}</b><span class="passName">FANYUJIU</span>
+   <span class="passFoot"><span class="barcode"></span> 09</span>`;
+ }
+ printPass();
+ function reverse(){
+  const old=card.querySelector('.passArt.current');old.classList.remove('current');
+  side();profile();
+  const next=$('#idcard');
+  if(!reduce){
+   const art=next.querySelector('.passArt');
+   art.before(old);
+   const anim=old.animate([{transform:'perspective(720px) rotateY(0)'},{transform:'perspective(720px) rotateY(90deg)'}],{duration:205,easing:'ease-in',fill:'both'});
+   anim.onfinish=()=>old.remove();
+   art.animate([{transform:'perspective(720px) rotateY(-90deg)'},{transform:'perspective(720px) rotateY(0)'}],{delay:205,duration:360,easing:'ease-out',fill:'backwards'});
+   next.animate([{rotate:'0deg'},{rotate:'-8deg',scale:'.95',offset:.36},{rotate:'0deg'}],{duration:565});
+  }
+  $(this===card?'#idcard':'#flip').focus({preventScroll:true})
+ }
+ card.onclick=flip.onclick=reverse
 }
 function skillset(){
  mount.innerHTML='<div class="cap">'+tag(2)+'<h2>SKILLS</h2><div id="detail"></div></div><div id="stack">'+skills.map(([id,title,name],n)=>'<button data-s="'+n+'"><i>'+id+'</i>'+title+'<small>'+name+'</small></button>').join('')+'</div>';
